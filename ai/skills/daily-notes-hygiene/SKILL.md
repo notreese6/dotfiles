@@ -42,7 +42,11 @@ today). **Dated files are history and are never edited.**
 | **Stale In Progress** | In Progress with no activity in the notes or history for more than about a week | the last date it was touched |
 | **Markers** | a dated item within 7 days that is not `[!]`; a passed date not marked `OVERDUE`; too many `[!]` items; bare `- ` bullets; a list out of order | the item |
 | **Vague** | an item with no way to tell when it is done | the item; propose a "done when" |
-| **Closed blocker** | a Blockers entry whose review, merge request, bug or ticket has merged, closed or been abandoned | the live status from that system; move the outcome to Accomplishments and drop the row |
+| **Closed blocker** | a Blockers entry whose review, merge request, bug or ticket has merged, closed or been abandoned | the live status from that system; move the outcome to Accomplishments and drop the entry |
+| **Incomplete blockers** | a Blockers entry that lists fewer blockers than the item's own description, the asks made for it or its dependencies show | the missing blocker and where it is written |
+| **Decision in Blockers** | an entry that waits only on the user's own decision | move it to TODOs |
+| **Stale check** | a Blockers entry whose Checked line is old for a fact that moves (votes, a ticket's status) | re-read the live system and update it |
+| **Wrong section** | an item in the section its state does not match: worked on but in TODOs, blocked but in In Progress, or finished but still listed, including ticked off | the evidence; a finished item leaves `current/` for the dated Accomplishments |
 | **Missing or bare link** | a blocker with no URL, or an entry that names a review, merge request, bug or ticket by bare ID | the full URL to put in |
 | **Stale State** | a `## State` older than the last run or plan, or one that contradicts live data | the live value |
 | **History in current/** | an entry carrying its own long history instead of a pointer | the dated note or report to point at |
@@ -85,8 +89,8 @@ when a run ends. It covers only the items in question: the last run's items,
 or what has moved since the last plan.
 
 - Mark finished items done and add the TODOs that came up.
-- Drop Blockers entries whose link has merged or closed. Fill in
-  missing links.
+- Drop Blockers entries whose item has merged or closed, and re-read the
+  Checked facts on the ones this run touched. Fill in missing links.
 - Fix markers and pointers.
 - Point `current/` at the newest plan or run report.
 

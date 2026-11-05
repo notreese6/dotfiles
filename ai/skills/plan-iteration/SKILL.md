@@ -97,11 +97,12 @@ system, not the report alone. Then:
 
 Then refresh the two live sections of `current/`:
 
-- **Blockers.** Check each entry's link against the system it points at
-  (review, merge request, bug, ticket). A row that has merged,
-  closed or been abandoned leaves the table. Its outcome goes in
-  today's Accomplishments, which keeps the link. A row waiting more than a week
-  becomes a question: nudge, escalate, or drop.
+- **Blockers.** Read each entry's link and every blocker listed against the
+  system it points at (review, merge request, bug, ticket), and update its
+  Checked line. A blocker that has cleared moves to Cleared; the entry stays
+  until the item lands. An item that has merged, closed or been abandoned leaves
+  the list, and its outcome goes in today's Accomplishments, which keeps the link.
+  An entry waiting more than a week becomes a question: nudge, escalate, or drop.
 - **State.** Rewrite it from live data, not from the last State: the
   a few lines on how the project stands and where to look next, and the newest
   report. Stamp it with the date and time, and copy it into today's dated file
@@ -167,7 +168,7 @@ candidates from all four:
 2. **What runs or is scheduled during the window**: jobs, scheduled runs,
    deliveries and results that will land. Each one needs someone to notice if it
    goes wrong.
-3. **Decisions waiting on the user**: the Blockers on them, and any question
+3. **Decisions waiting on the user**: the decision TODOs, and any question
    left open in State, the notes or an earlier plan.
 4. **The open TODOs and In Progress items.**
 

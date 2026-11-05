@@ -193,16 +193,26 @@ and wide tables with a cramped last column are how these became unreadable.
 
 **`current/` live rollup:** `<notes>/current/<project>.md` is the single "what's open right now" view for each project. It holds no Accomplishments (those are the dated history), and these sections, in this order:
 - `## North Star` (optional) — the end state every TODO works toward. Agreed with the user at the start of each `plan-iteration` and changed nowhere else.
-- `## State` — at most five lines, stamped with date and time, **rewritten in place** (never appended to): how the project stands, where to look next, and the newest report. A copy goes into that day's dated file, so states can be compared over time.
-- `## Blockers` — one entry per thing waiting on a person, sorted by marker like the TODOs, in this format (bullets, never a table, so it stays readable):
+- `## State` — stamped with date and time and **rewritten in place** (never appended to): how the project stands, as one bullet per topic, each with a bold lead-in and a line or two, then where to look next and the newest report. It is read at a glance, so a reader finds a topic by its lead-in; it is not a paragraph. A copy goes into that day's dated file, so states can be compared over time.
+- `## Blockers` — **one entry per blocked item**, sorted by marker like the TODOs, in this format (bullets, never a table, so it stays readable):
   ```markdown
-  - [!] **Waiting on:** <person, team or group>
-    - **What:** <what is waiting, in a sentence or two; the history lives in the dated note>
+  - [!] **<the item>**
     - **Link:** <full URL>
     - **Since:** <YYYY-MM-DD>
+    - **Checked:** <YYYY-MM-DD HH:MM> -- <what was read: who has voted, a ticket's status>
+    - **Blocked by:**
+      - <person, team or group>: <what is needed from them, and when it was asked>
+      - <another item that has to land first>: <its link>
+    - **Cleared:** <blockers already out of the way, with the date>
+    - **Next:** <what happens once the last blocker clears>
   ```
-  Every review, merge request, bug or ticket waiting on someone sits here with its **full URL**. **When it merges, closes or is abandoned, its entry leaves** — the dated Accomplishment that records the outcome keeps the link. A blocker with no live link is either not a blocker or is missing its link.
-- `## In Progress` and `## TODOs` — one short entry each, with a pointer to the dated note or report that holds the history. The history itself does not live here. An In Progress item that something will be built for carries its **shape** indented under it — purpose, what gets built, what it reuses, what is not built, the decisions, and how we will know it is done — so working on it together and an unattended run build the same thing. When a plan is active, State names it: `Active plan: <YYYY-MM-DD>/<project>.md, Plans, HH:MM`.
+  - **List every blocker.** An item is blocked until the last one clears; getting past one is not unblocking it. When a blocker clears, move it to Cleared, then re-read the item's own description, every other ask made for it, and what it depends on before saying it is unblocked. A dependency on another item is a blocker, and that item's entry says what it unblocks.
+  - **Blocked means waiting on someone or something outside your control.** A decision only you can make is a TODO, not a blocker.
+  - **Checked** says when the facts that go stale (who has voted and whether a vote is stale, a ticket's status) were last read from the live system. An old Checked on a fast-moving fact makes the entry suspect.
+  - The entry stays until the item lands or is dropped; then it leaves, and the dated Accomplishment that records the outcome keeps the link. Every item waiting on a review, request or ticket carries its **full URL**; an entry with no live link is either not a blocker or is missing its link.
+- `## In Progress` and `## TODOs` — one entry per item, in the same shape as a blocked item without the Blocked-by list: a bold title, **Link** when there is one, **Since**, and **Done when**. An entry carries what is needed to act on it and is not cut down by hand; the hygiene pass moves accumulated history into the dated notes and leaves a pointer. An In Progress item that something will be built for carries its **shape** indented under it — purpose, what gets built, what it reuses, what is not built, the decisions, and how we will know it is done — so working on it together and an unattended run build the same thing. When a plan is active, State names it: `Active plan: <YYYY-MM-DD>/<project>.md, Plans, HH:MM`.
+
+**One home per item.** Every open item lives in exactly one of `## In Progress`, `## Blockers` or `## TODOs`, and moves between them as its state changes: not started is a TODO; being worked on is In Progress; waiting on something outside your control is a Blocker, and it returns to In Progress when the last blocker clears. Moving an item is cutting and pasting its entry, which keeps its link and its pointer to history. An item that is finished or dropped leaves `current/` altogether and is recorded in the dated file for the day it finished, as an Accomplishment (or, for a drop, a note of the decision); `current/` never keeps a completed item, ticked off or not.
 
 **Capturing TODOs (any session, any project — this is global):** Whenever you raise, change, or finish a TODO in conversation — *not only* when a big task completes — immediately reflect it in BOTH that project's `current/<project>.md` and today's `<date>/<project>.md` TODOs, filed under the right project. This whole notes system is global across all sessions and projects: a TODO about a different project (even one raised mid-session here) is captured under *that* project, not the session's origin project.
 
@@ -211,7 +221,7 @@ and wide tables with a cramped last column are how these became unreadable.
 2. **Resolve the project name against the names already in use — never invent one without looking.** List `<notes>/current/` and the recent dated folders first, and check `<notes>/PROJECT-RENAMES.md`: a name listed there as **old** is never used again, even when a working directory, ticket or earlier transcript still carries it — file the work under its new name. If the work belongs to a project already logged, use *that* name exactly, even when another spelling reads better. Only create a new `<project>.md` when nothing there is this project.
 3. Ensure today's date folder exists (create it if missing). Open the project file if it exists; otherwise create it with the headings below.
 4. **Read the whole file first** to get the full picture before writing.
-5. **Reconcile to keep it accurate:** move any item whose state changed into the right section — a TODO we've started → In Progress; a TODO or In-Progress item we've finished → Accomplishments.
+5. **Reconcile to keep it accurate:** move any item whose state changed into the right section — a TODO we've started → In Progress; an item that is now waiting on something outside our control → Blockers, with every blocker listed; a blocked item whose last blocker cleared → In Progress; a TODO, In-Progress or Blocked item we've finished → leaves `current/` and goes into Accomplishments.
 6. Add or update the new work in the right section (update an existing entry in place, don't duplicate), then save.
 7. **Run `daily-notes-sync`.** It pulls, commits and pushes. A note that never leaves this machine is not a note the other machines have.
 
