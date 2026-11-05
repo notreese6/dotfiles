@@ -217,8 +217,14 @@ for the user.
 
 ## The run report
 
-Write `<notes>/reports/<project>/<date>/run-<HHMM>-report.md`, using the date
-and time of the plan entry, and name the plan at its top. Start it when the first item starts, and update it after
+Write `<notes>/reports/<project>/<date>/unattended-run-report-<title>.md`, where `<title>`
+is two to four lowercase words, joined by hyphens, that say what the run was about
+(`nightly-drop-and-alerts`), not when it ran: no weekday, no "weekend", no time. The plan's
+date and time go in the report's header. Every file that backs the report up (item
+reports, diffs, comparison tables, saved logs, drafts) goes in one folder beside it,
+`<notes>/reports/<project>/<date>/unattended-run-<title>-evidence/`, so the report folder
+holds one report and one folder, and the report cites each file by its path inside that
+folder. Start the report when the first item starts, and update it after
 each item, so that a run that dies still leaves a report. Write its index
 before anything else lands in the folder, and keep scratch out of it. It is read
 in one sitting, so keep it short.
