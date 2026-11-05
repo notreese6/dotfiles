@@ -275,11 +275,18 @@ Present the plan as **one table**, one row per item:
 | # | Item | Why now | Done when | Writes over the network | Stops before | Size |
 |---|---|---|---|---|---|---|
 
-Below it, list the items left out and why. Then ask with **AskUserQuestion**,
-recommended option first:
+Below it, list the items left out and why. Then put the questions to the user
+as a **written summary**, recommended answer first on each, and let them reply
+in their own words. Do not use AskUserQuestion for these: a box holds at most
+four options, and a plan holds more items than that. Boxes made earlier plans
+shrink to fit the box, and the items that did not fit were lost. Use a box only
+for a small closed choice (yes or no, one of up to four) that is not about which
+items or how many.
+
+The summary covers:
 
 - the north star question from step 1c, if there is a change;
-- one multi-select for the items to run;
+- the items to run, all of them listed with a recommendation, never cut to fit;
 - the shape decisions for each item that builds something;
 - every write over the network the plan asks for, so each one is approved by
   name;
@@ -289,9 +296,9 @@ recommended option first:
 - where an alert goes if something scheduled breaks while nobody is watching,
   and the one path by which results leave the machine.
 
-The user's answers are the approval. Nothing in the plan may need a decision
-after the user has left. If it does, the decision goes into this round of
-questions, or the item stops at a gate.
+The user's reply is the approval. Nothing in the plan may need a decision
+after the user has left. If it does, the decision goes into this summary,
+or the item stops at a gate.
 
 ## 4. Record it
 
