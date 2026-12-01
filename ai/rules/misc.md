@@ -664,3 +664,17 @@ Pick the destination by what the file is for:
 **Why:** files dropped in `~` get lost among dotfiles and system directories, are easy to forget, and clutter the one directory I look at most. `~/Documents/` is where I actually look for documents, and the scratchpad keeps disposable work out of the way entirely.
 
 **How to apply:** before writing a file **or creating a directory**, ask "is this disposable or is it a deliverable?" Disposable → scratchpad. Deliverable → `~/Documents/` (or the project). If neither fits and you're unsure where it belongs, ask me instead of defaulting to `~`. When you do create a deliverable, tell me the full path.
+
+## Shell commands I approve — literal paths, scratch work in the scratchpad, no deletes outside it
+
+**I read a command before I approve it, so the command has to show exactly what it touches.** A path hidden in a variable, a `cd` followed by relative paths, or a delete done inside a script all read as safe and are not checkable.
+
+- **Write every path out in full, in the command itself.** No shell variable holding a path, no `cd` and then relative paths, no subshell that changes directory. If a command is long because the path is long, that is fine.
+- **Scratch work goes in a new, empty directory** under the session scratchpad. Never in the project directory, and never in a directory or checkout that already holds something.
+- **Clean up your own scratch files.** Anything you created under the session scratchpad is yours to delete, and you should: remove large downloads and build output once they have been read, and do not leave copies lying around. Name the scratchpad path in full in the delete, with no wildcard that could reach outside it.
+- **Outside the scratchpad, do not delete.** No `rm`, no deletes from inside a script or an interpreter (`os.remove`, `shutil.rmtree`, `find -delete`), and no killing processes by name pattern. If something there has to go, tell me the exact path and why, and I will remove it or tell you to.
+- **Keep tools from writing outside the scratchpad in the first place.** Give a test harness, a compiler or an interpreter an output directory in the scratchpad, or switch its cache off, so it leaves nothing beside the files it reads.
+
+**Why:** I have had to stop a command that looked like it was removing things from a project directory, and found afterwards that files had been deleted from inside a script where the command line did not show it. Nothing was lost, but only because backups happened to exist. A delete I cannot see in the command is one I cannot refuse. The opposite failure costs too: scratch files that are never removed fill the disk.
+
+**How to apply:** before sending a command, read it as someone who sees only that one line. If they could not say which files it writes or removes, rewrite it with the paths spelled out. A delete inside the scratchpad needs no question; a delete anywhere else does.
