@@ -172,17 +172,51 @@ and wide tables with a cramped last column are how these became unreadable.
   list at the end. The checklist is read top to bottom, so there is no separate "start
   here" list.
 - **Every item is a checkbox with a stable ID** (`A1`, `B3`), an imperative title, and
-  the same lines under it: **Context** (what it is and why it came up, in two or three
-  sentences, so it makes sense without opening another file), **Recommend**, **Why**,
-  **Evidence** (a path or full URL) and **Done when**. A finding adds **Where** and
-  **What goes wrong**. Each group heading gets one sentence saying what the group is.
+  the same seven lines under it, in this order:
+  - **Context**: what it is, what goes wrong, and anything else needed to understand it
+    without opening another file.
+  - **Time**: an estimate of the work, said to be an estimate.
+  - **Decision**: one checkbox per option, the recommended one first and marked
+    `(recommended)`, then a last `- [ ] Other:` left empty for an answer of the user's
+    own. Every item has this list, and the blank is never left out, even when the
+    options look complete. The user ticks an option or fills in the blank; the item's
+    own checkbox is ticked when the item is done.
+  - **Recommendation**: what to do, and why.
+  - **Done when**: how anyone can check it is finished.
+  - **Severity**: one word from a scale the page defines near its top, and a few words
+    on why.
+  - **Touches**: what kind of thing the work changes (code, tests, docs, settings, a
+    database, a live system), so the size and risk of saying yes are visible.
+
+  ```markdown
+  - [ ] **A1 Stop the shopping list from listing one ingredient twice**
+    - **Context:** when two recipes both need eggs, the shopping list shows eggs twice
+      instead of adding them up. Whoever shops from it buys too few or adds it up by hand.
+    - **Time:** about an hour (estimate).
+    - **Decision:**
+      - [ ] Add the amounts together when the ingredient and the unit match (recommended)
+      - [ ] Keep them apart and show which recipe each line is for
+      - [ ] Other:
+    - **Recommendation:** add them together. It is what a person writing the list by
+      hand would do, and it needs no new screen.
+    - **Done when:** two recipes with 2 and 3 eggs give one line that says 5 eggs.
+    - **Severity:** Medium. The list is wrong, but nothing is lost.
+    - **Touches:** code, tests.
+  ```
+
+  Paths, line numbers, links and other evidence go in a *Where to look* list near the
+  end, by item ID, so the items stay readable. Each group heading gets one sentence
+  saying what the group is.
+- **Write it so anyone can follow it.** Plain words and short sentences. No jargon, and
+  no names coined during the work; a term the page cannot do without is explained in a
+  short word list at the top. If the user would have to reword an item to understand
+  it, the item is not finished.
 - **Prefer lists to tables.** A table is for short, comparable values only: at most
   four columns, no `#` column (the ID lives in the item), no cell longer than a short
   phrase. A name with a link, or anything longer, is a list item.
-- **Reviews come first, then work.** Put what waits on the user (decisions, drafts, reviews) in the first group, and work after it. Every item of new work says which north star measure or guardrail it serves; work that serves none goes under a *Parked* group and is not added to the list.
-- **Group items by what you do next** (short decisions, fixes, drafts to send), then
-  *Settled*, *Not checked* and *Log*. Leave a place for what the template did not
-  expect, such as an *Added later* group.
+- **Most recommended first.** Sort the items by how strongly you recommend doing them, the strongest first, and say at the top of the page that this is the order. Severity is a line on each item, not the order. An item with a deadline and nothing to fix (a plan to agree, a draft to send) goes first. Every item of new work says which north star measure or guardrail it serves; work that serves none goes under a *Parked* group and is not added to the list.
+- **After the items come *Settled*, *Not checked*, *Where to look* and *Log*.** Leave a
+  place for what the template did not expect, such as an *Added later* group.
 - **Working through it is the point.** When an item is finished, in the same turn:
   tick it, add one line to the *Log* (time, what changed, a link), and update
   *Last updated* and *Progress*. Do not reorder, merge or drop items the user has not

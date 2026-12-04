@@ -85,21 +85,24 @@ away.
    to refute it. Drop the refuted ones. Merge duplicates found by several lenses.
    For a still-needed finding the attacker tries to bring the original failure back without the
    addition; if it cannot, the finding stands.
-4. **Report.** Start with one verdict per lens: **on track**, **drifting** or
-   **broken**, each with a one-line reason. Then list the findings, most severe
-   first: wrong results and silent failures, then direction, then duplication
-   and staleness, then readability and style. Use `ReportFindings` if it is
-   available; otherwise write the report in the review checklist format from the
-   daily-notes rules: one checkbox item per finding with an ID, **Where**, **What goes
-   wrong**, **Recommend**, **Evidence** and **Done when**, grouped by what is fixed
-   together, with the one-line verdict per lens at the top. The user works through the
-   list over the day and the agent ticks items as they are done, so the list must stay
-   stable.
+4. **Report.** Always write the report as a page under
+   `<notes>/reports/<project>/<YYYY-MM-DD>/`, whatever else is available, as the
+   checklist the daily-notes rules describe for a report that ends in decisions or
+   fixes. Start with one verdict per lens: **on track**, **drifting** or **broken**,
+   each with a one-line reason. Then one checkbox item per finding, with the lines,
+   the plain wording and the order those rules give. Index the page in
+   `reports/README.md` and point `current/<project>.md` at it. The user works through
+   the list over the day and the agent ticks items as they are done, so the list must
+   stay stable.
+
+   If `ReportFindings` is available, report the findings there as well, most severe
+   first: wrong results and silent failures, then direction, then duplication and
+   staleness, then readability and style. It is a second view of the same findings,
+   never a replacement for the page.
 
    When a lens finds nothing, say what it checked. "Clean" without the list of
    checks claims more than the review showed.
 5. **Hand off.** For a project review, offer to turn the findings into TODOs in
-   `current/<project>.md` (as a `daily-notes-hygiene` change the user approves),
-   and to save the report under `<notes>/reports/<project>/<date>/`. In an
-   unattended run, fix confirmed findings that are inside the item's scope;
+   `current/<project>.md` (as a `daily-notes-hygiene` change the user approves).
+   In an unattended run, fix confirmed findings that are inside the item's scope;
    record the rest in the run report.

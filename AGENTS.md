@@ -71,6 +71,17 @@ Then:
 
 **How to apply:** grep before writing, and when you find the subject already covered, prefer editing over appending. A rules file that grows only by addition stops being read.
 
+## Examples are made up, never taken from the work in front of you
+
+This repository is public. An example in a rule or a skill comes from an unrelated,
+everyday subject (a recipe app, a shopping list, invoices), never from the task that
+prompted the rule. An example that mirrors the real work carries that work with it:
+what runs and when, who is told about it, what the parts are called. The leak scanner
+cannot see this, because none of it matches a pattern.
+
+**How to apply:** after writing an example, ask whether someone who knows the real
+project would recognise it. If they would, replace it before staging.
+
 ## Adding a whole new module
 
 `ai/rules/` is globbed, so **a new file is the entire change** — no constant, no
