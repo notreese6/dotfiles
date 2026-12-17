@@ -48,6 +48,10 @@ Where to look, in order:
    List `reports/<project>/` to see what exists; an open item that depends on a
    report links to it. Read the **newest** date folder that holds a report — that
    is the current version.
+5. **`<notes>/lessons/`** — what has been learned and still holds:
+   `projects/<project>.md` for the project, `general.md` for how to work on
+   anything, and `tools/<tool>.md` for a tool the work uses. Read the project's
+   file and the general one together with the live page.
 
 **Run `daily-notes-sync pull` first.** Another machine may have written since
 this one last synced, and answering from stale notes is worse than answering
@@ -252,7 +256,14 @@ None.
 
 ## Accomplishments
 
-- **Cupboard items are left off the list.** Lists needing a hand fix: 4 in 10 -> 1 in 10, measured on 10 saved weeks.
+- **Cupboard items are left off the shopping list**
+  - **When:** 14:10 CET
+  - **What:** rice already at home no longer appears on the list.
+  - **Metric:** lists needing a hand fix, 4 in 10 -> 1 in 10 (counted on 10 saved weeks)
+  - **Scope:** the list builder only. Saved recipes were not changed.
+  - **Where:** https://tracker.example.org/changes/4830
+  - **Checked:** built the list for each of the 10 saved weeks and read every one.
+  - **Not done:** half a bag of rice still counts as none.
 
 ## In Progress
 
@@ -260,7 +271,11 @@ None.
 
 ## Notes
 
-**Decided (Sam, 2030-01-15):** convert amounts to grams before adding, because cups and millilitres cannot be summed.
+- **Decided: a part-used packet counts as none for now**
+  - **When:** 11:20 CET
+  - **Who:** Sam
+  - **Why:** the cupboard list holds no amounts yet, and buying one too many costs less than running out
+  - **Replaces:** N/A
 
 ## Meetings
 
@@ -271,13 +286,113 @@ The rules for both:
 
 - **The first line is the title and nothing more:** `# ` and the project's name as it is in the file name, and for a dated note ` - ` and the date. On the live page the next line names the owner, and then the first section. There is no introduction.
 - **Exactly these sections, with exactly these names, in this order, all of them present.** A section with nothing in it says `None.` A part of the north star nobody has written says `Not written yet.`
-- **No other section.** The one exception is `## Reference` on the live page, always last and only when needed, for standing facts that are not open items: a link, a host name, how to run something. What was resolved, settled, handed off or learned is history, and goes in the dated notes or a report.
+- **No other section.** The one exception is `## Reference` on the live page, always last and only when needed, for standing facts that are not open items: a link, a host name, how to run something. What was resolved, settled or handed off is history, and goes in the dated notes or a report. What was learned goes in `lessons/`.
 - **A heading holds its name only.** The time State was written goes alone on the first line under the heading, then a blank line, then the bullets.
 - **The line under the live page's title names the owner:** the one person answerable for the project. It is `**Owner:**` and a name. When parts of the project have different owners, each name is followed by its part. When nobody has said, it is `Not written yet.`
-- **The north star has five parts, each under its own `###` heading, and nothing else:** Motivation (what problem this solves), Vision, Scope, Metrics and Guardrails. Together they say what the project is, so nothing else on the page describes it. When the north star was agreed, and by whom, is a `Decided` line in that day's dated note.
+- **The north star has five parts, each under its own `###` heading, and nothing else:** Motivation (what problem this solves), Vision, Scope, Metrics and Guardrails. Together they say what the project is, so nothing else on the page describes it. When the north star was agreed, and by whom, is a `Decided` entry in that day's dated note.
 - **An older file is not rewritten to fit.** A dated note from before this shape stays as it is; a live page is brought into shape when it is next tidied.
 
 **How to apply:** when you create either file, copy the shape above and fill it in. When you are about to add a heading that is not in it, the content belongs in one of the sections that is, or in a report.
+
+## What was learned — lessons and facts, in `lessons/`
+
+A lesson or a fact is not tied to a day, so it does not go in a dated note. It goes in one running file for the thing it is about, where it is read before the next piece of work and added to when it comes up again. Written into the day's note, the same lesson is written again a month later by someone who never saw the first one, and nothing shows that it was not followed.
+
+**A lesson is something to do. A fact is something that is true.** "Match the units before adding amounts" is a lesson. "The cupboard list is refreshed on Sundays only" is a fact.
+
+**Neither is a decision.** A decision is a choice between options that someone made on a day, and it could have gone the other way; it is a `Decided` entry in that day's note. A lesson is what to do because something went wrong without it.
+
+**Three places. File an entry by what it is about, never by which project was open when it came up.** Ask these in order and stop at the first that fits:
+
+1. **Would it be of no use if this project ended tomorrow?** It is about the project: its code, its data, its people, its own setup of a tool. It goes in `<notes>/lessons/projects/<project>.md`, with the project's name exactly as in `current/`.
+2. **Is it about one tool, and true in any project that uses that tool?** It goes in `<notes>/lessons/tools/<tool>.md`.
+3. **Otherwise it is about how to work,** whatever the project or the tool, and it goes in `<notes>/lessons/general.md`.
+
+| Entry | Kind | File |
+|---|---|---|
+| Match the units before adding amounts | lesson | `lessons/projects/recipe-app.md` |
+| The cupboard list is refreshed on Sundays only | fact | `lessons/projects/recipe-app.md` |
+| Save a copy before sorting a sheet | lesson | `lessons/tools/spreadsheet.md` |
+| The spreadsheet drops a leading zero when it imports a file | fact | `lessons/tools/spreadsheet.md` |
+| Count a thing before saying how many there are | lesson | `lessons/general.md` |
+
+**A tool's file name comes from the names already in use.** List `lessons/tools/` first. If the tool has a file, use it. If not, the name is the tool's everyday name in lower case. One tool under two names splits what is known about it, the same way a project under two names does.
+
+**Every file has the same shape:** the title, then `## Lessons`, then `## Facts`, both present, `None.` in one that is empty.
+
+```markdown
+# recipe-app
+
+## Lessons
+
+- **Match the units before adding amounts**
+  - **Do:** convert both amounts to grams, then add
+  - **Why:** cups and millilitres were added as if they were the same, and the list asked for 3 of something
+  - **Applies when:**
+    - 2030-01-15: adding amounts from two recipes
+    - 2030-01-22: taking what is in the cupboard off what a recipe needs
+  - **Missed:**
+    - 2030-02-03: grams and ounces were added on the weekly list
+  - **Related:** N/A
+  - **Changed:** N/A
+
+## Facts
+
+- **The cupboard list is refreshed on Sundays only**
+  - **What is true:** something bought on a Monday is not on the cupboard list until the next Sunday
+  - **How we know:** read the refresh schedule, and saw Monday's rice missing on Wednesday
+  - **Checked:** 2030-01-20
+  - **Changed:** N/A
+```
+
+A lesson:
+
+- **One lesson is one action.** The test for "is this the same lesson" is "would I do the same thing?" If yes, it is the same lesson, and the new circumstance goes under its **Applies when**. If no, it is a different lesson, even when it came up in the same place, and each names the other under **Related**.
+- **The title says what to do. Do** says it exactly. **Why** is what went wrong without it, in a sentence. None of the three carries a ticket number, a person's name or the date; the story is in the dated note for the first day under **Applies when**.
+- **Applies when** is a list, one line for each kind of situation it has come up in, with the day. Write the kind of situation, not the incident. The first line is the day the lesson was learned.
+- **Missed** lists each day it happened again although it was written down, with what happened, or is `N/A`. A miss means writing it down did not work, so the lesson has to become something that enforces it: a rule, a hook, a check, or a fix in the code. It moves to the top of the list, and it is the first thing the next tidy proposes.
+- **Related** names the lessons near it by title, with the file when it is another file, or is `N/A`.
+
+A fact:
+
+- **What is true** is the behaviour, in a sentence. **How we know** is what was read or run. **Checked** is the day it was last read from the live thing, as `YYYY-MM-DD`. A fact with an old Checked about something that changes is suspect: read it again before relying on it.
+
+Both:
+
+- **Read the file before adding to it, and search all of `lessons/` for the same action or the same fact.** One that is already there is added to, never written a second time.
+- **A new entry goes at the top of its section.**
+- **A lesson leaves when something enforces it,** and that day's dated note says what does. A list that only grows stops being read.
+- **When they are read:** the project's file and `general.md` the first time a session touches the project, together with the live page; a tool's file the first time a session uses that tool. A file that does not exist yet means nothing has been written for it.
+- **An older dated note's `Learned` lines are history** and stay where they are.
+
+**Changing an entry.** There are four cases, and each has one action:
+
+| What you found | What to do |
+|---|---|
+| The same thing, in a new kind of situation | a lesson gets a line under **Applies when**; a fact gets a new **Checked** day |
+| It is different somewhere else, and the old entry still holds where it was | write a new entry and leave the old one alone |
+| The old entry no longer holds, because the thing itself changed | rewrite the entry in place and fill in **Changed**; that day's note gets a `Note` |
+| The old entry was never true | rewrite the entry in place and fill in **Changed**; that day's note gets a `Corrected` entry |
+
+- **Never change an entry from memory or from one sighting.** Before a fact is rewritten, read or run again what its **How we know** line says. If that still gives the old answer, the fact is right and what you saw is a different situation, which is the second row. A lesson is the same: one time it did not fit is a new line or a new lesson, not a reason to rewrite it.
+- **Changed** is the last field of every lesson and every fact. It holds the last change only: the day, what the entry said before, and why, such as `2030-02-01: said "Sundays only"; the refresh moved to daily`. It is `N/A` on an entry that has never been rewritten. Each change replaces the line, so an entry never carries a history, and a reader who remembers the old version can see it was changed on purpose.
+- **An entry says what is true now.** How it came to be known is the story in the dated notes.
+
+**Where each thing goes.** One home for each, so nothing is written twice and nothing is looked for in two places:
+
+| What you have | Where it goes |
+|---|---|
+| Something to do differently next time | `lessons/`, under Lessons |
+| How a tool, a system or the project behaves, found by reading it or the hard way | `lessons/`, under Facts |
+| Where something is, or the command that runs it: a link, a host name | the live page, `## Reference` |
+| Something that was true on one day: an outage that ended, a message that bounced | the dated note, a `Note` |
+| A choice that was made | the dated note, a `Decided` entry |
+| Something written or said earlier that was wrong | the dated note, a `Corrected` entry, and the lesson, fact or live page fixed in place |
+| Someone's exact words | the dated note, a `Quote` |
+| Work that landed, or something found out by a piece of work | the dated note, an Accomplishment |
+| Something still to do | the live page, an open item |
+
+**How to apply:** when something surprises you or costs time, ask whether it is something to do, something that is true, or only something that happened today. Then ask the three questions above to pick the file, read that file, and add to an entry or write a new one.
 
 ## Daily notes upkeep (nudge after a big task)
 
@@ -399,7 +514,7 @@ and wide tables with a cramped last column are how these became unreadable.
 
   What keeps it short:
   - **It is rewritten whole, from the live facts, every time.** Never add a bullet, and never edit one bullet and note when: a State with "rewritten on" in it has stopped being a State.
-  - **Present tense only.** A sentence about something that happened (merged, shipped, read, sent, decided) is an Accomplishment or a `Decided` line in the dated note. The test for every sentence: *is it true right now, and would it still be worth saying next week if nothing changed?*
+  - **Present tense only.** A sentence about something that happened (merged, shipped, read, sent, decided) is an Accomplishment or a `Decided` entry in the dated note. The test for every sentence: *is it true right now, and would it still be worth saying next week if nothing changed?*
   - **Nothing a reader has to look up.** No commit, review, build or ticket number, no path, and no date except the one on the first line and the day a number was read. Those belong to the item or the dated note the sentence is about.
   - **Nothing that has another home.** An open thing is an item in one of the three lists. A standing fact (where a file lives, how to run something) goes under `## Reference`. A report is linked from the item that depends on it.
   - **About 120 words in all.** A State that is longer is carrying history.
@@ -448,21 +563,86 @@ and wide tables with a cramped last column are how these became unreadable.
 **Sections (use these exact headings):** all of them, in this order; one with nothing in it says `None.`
 - `## State` (first) — that day's copy of the `current/` State paragraph, replaced through the day as it changes, so the last version is the day's closing state. Lets any two days be compared.
 - `## Plans` — when a plan was written that day, one `### HH:MM — <together | unattended | together, then unattended> — active` entry per plan, written by `plan-iteration`. A plan names the In Progress items it covers, in order, and adds only what belongs to the plan: the window, the stretch items, and for an unattended stretch the approved writes over the network, what each item stops before, the limits, where alerts go, and how results leave the machine. It never restates an item's shape — that lives in `current/`. When the plan is finished or replaced, its status changes to `complete` or `replaced by HH:MM`. That status line is the one thing a past day's file may have changed, so a plan that ran past midnight is closed where it was written.
-- `## Accomplishments` — short: what was achieved, how, and the workflow/approach, a sentence or two each. **Carry a metric and the scope wherever they exist** — see the section below.
+- `## Accomplishments` — one entry for each thing that landed that day, was found out, or was done to a live system. The first line is only its bold title, which says what landed and holds no time, link or number. Under it, the same seven fields in the same order, `N/A` for one that does not apply. A correction of something written earlier is a `Corrected` entry under Notes, and something that only happened or was said is a `Note` or a `Quote`; neither is an accomplishment.
+  - **When:** the time of day it landed.
+  - **What:** what is true now that was not before, in a sentence or two; for a finding, what was found. If someone asked for it or approved it, say who.
+  - **Metric:** the measurement the work moved, as before -> after, and where it came from. When it is one of the north star's metrics, it is named as the live page names it. `N/A` when nothing was measurable, and then **What** says what changed in kind. See the section below.
+  - **Scope:** how far it reached and what it did not touch; for a finding, what was looked at.
+  - **Where:** the full URL or the path of the change, the review, the run or the file.
+  - **Checked:** how we know it works or is true: the test, the run, the reading.
+  - **Not done:** what a reader might take as covered and is not.
 - `## In Progress` — the day's record of work that has not landed yet: what was tried, what was found, what it is waiting on. Plain bullets with none of an open item's fields; may be longer. It is that day's story, not the list of what is open.
-- `## Notes` — anything worth keeping that is not one of the above, written out in full. Two fixed lead-ins make the important kinds greppable across every day:
-  - `**Decided (<who>, YYYY-MM-DD):**` — a decision and the reason for it. `grep -h -A4 '\*\*Decided (' <notes>/*/<project>.md` lists every decision for export.
-  - `**Learned:**` — something that cost time or surprised us, and what to do about it next time.
-  Anything else is a plain note, with no lead-in. Decisions and lessons go here even when the day's Accomplishments mention the work, because an Accomplishment's text is about what landed, not about what was decided or learned along the way.
-- `## Meetings` (**always the last section in the page**) — recap of any meetings that day: attendees, what was decided, action items. **Dated files only — the `current/` rollup has no Meetings section.**
+- `## Notes` — anything about the day worth keeping that is not one of the above. Every entry is a bullet whose first line is only its kind and its title, in bold, with its fields under it. There are four kinds and no other, so one search lists every entry of a kind: `grep -h -A5 -e '^- \*\*Decided: ' <notes>/*/<project>.md` lists every decision. Notes from before this format open a decision with `**Decided (`.
+  - `- **Decided: <the decision>**` — a choice that was made. Fields: **When**, **Who** (who decided), **Why**, and **Replaces** (the earlier decision this one overturns, with its day, or `N/A`). A decision goes here even when the day's Accomplishments mention the work, because an accomplishment is about what landed, not about what was chosen along the way.
+  - `- **Corrected: <what is true>**` — something written or said earlier that was wrong. Fields: **When**, **What was said** (the words, and where they are), **What is true**, and **How we know**. When the wrong text is in an older file it stays as it is, and this entry is the record.
+  - `- **Quote: <who, on what>**` — someone's exact words, kept because the wording matters. Fields: **When**, **Who**, **Where** (the chat, the meeting, the message), and **Words** (the words unchanged, as a block quote).
+  - `- **Note: <what it is about>**` — anything else: a finding about that day, why something was hard, a thought to come back to. One field, **When**, then free text under it, as long as it needs to be.
+
+  What was learned does not go here. A lesson or a fact goes in `lessons/`; the section on what was learned says which file.
+- `## Meetings` (**always the last section in the page**) — one recap for each meeting that day, under a `### ` heading that holds the meeting's name and nothing else. Under it, the same eight fields in the same order, `N/A` for one that does not apply. **Dated files only — the `current/` rollup has no Meetings section.**
+  - **When:** the time it started and how long it ran.
+  - **Who:** who was there.
+  - **Transcript:** the path of the saved transcript, or why there is none.
+  - **Summary:** what the meeting settled, in two or three sentences.
+  - **Decided:** the title of each decision, one per line. The decision itself is a `Decided` entry under Notes with the same title, so one search still finds every decision.
+  - **Actions:** who does what, one per line. Each is also an open item in `current/`.
+  - **Discussed:** one line for each topic: what was said.
+  - **Shared:** the links, files and commands passed around in the meeting or its chat.
 
 **A dated file has no `## TODOs` and no `## Blockers`.** What is open lives in `current/` and nowhere else; the dated file says what happened that day. An action item from a meeting is written into `current/`, and the recap names it.
+
+**The When line is the time of day with its zone, such as `14:10 CET`.** The date is the file's. Work that took a stretch is `09:10 to 11:40 CET`, and a time nobody knows is `N/A`. Read the clock for it; never work it out from how long something felt.
+
+**What the other entries look like.** The dated note above shows an accomplishment and a `Decided` entry. These are the rest:
+
+```markdown
+## Notes
+
+- **Corrected: the unit table does not cover every recipe**
+  - **When:** 16:05 CET
+  - **What was said:** "every unit converts", in this file's Accomplishments at 14:10
+  - **What is true:** it was shown on 10 saved weeks only
+  - **How we know:** a recipe outside those weeks uses "a pinch", which has no entry in the table
+
+- **Quote: Priya on the aisle order**
+  - **When:** 10:05 CET
+  - **Who:** Priya
+  - **Where:** the team chat
+  - **Words:**
+
+    > The list should follow the shop's aisles. Start with one shop.
+
+- **Note: why sorting by aisle is harder than it looks**
+  - **When:** 15:30 CET
+
+  Shops are laid out differently, and one food can sit in two aisles. Free text from here on, as long as it needs to be.
+
+## Meetings
+
+### Weekly planning
+
+- **When:** 10:00 CET, 30 minutes
+- **Who:** Sam, Priya
+- **Transcript:** `2030-01-15/transcripts/weekly-planning.md`
+- **Summary:** agreed to sort the shopping list by aisle, starting with one shop. Priya will send that shop's map.
+- **Decided:**
+  - Sort the list by aisle, one shop first
+- **Actions:**
+  - Priya: send the aisle map
+  - Sam: build the sort once the map is here
+- **Discussed:**
+  - **Aisle order:** shops are laid out differently, so start with one.
+- **Shared:** the aisle map, https://files.example.org/aisle-map
+```
 
 ## Put a number on it — Accomplishments carry metrics and scope
 
 **Every Accomplishment that moved something measurable states the measurement, as
 before → after with the delta.** "Made it faster" records nothing. "Cut the run
 from 12h to 2h, −83%" records something still quotable a year later.
+
+The measurement goes on the entry's **Metric** line, and how far the change reached
+goes on its **Scope** line.
 
 Shapes that work:
 

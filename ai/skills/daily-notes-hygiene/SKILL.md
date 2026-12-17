@@ -18,8 +18,8 @@ grows: finished work stays in it, the same TODO appears twice in different
 words, and the two items that matter get lost under a dozen that don't. This
 pass makes it true again.
 
-It works only on `current/` (and today's dated file, when an item finishes
-today). **Dated files are history and are never edited.**
+It works only on `current/` and `lessons/` (and today's dated file, when an item
+finishes today). **Dated files are history and are never edited.**
 
 ## Procedure
 
@@ -27,7 +27,8 @@ today). **Dated files are history and are never edited.**
 
 1. Run `daily-notes-sync pull`.
 2. Resolve the project name against `current/` and `PROJECT-RENAMES.md`.
-3. Read all of `current/<project>.md`, including its `## North Star`. Then read
+3. Read all of `current/<project>.md`, including its `## North Star`, and the
+   project's file in `lessons/` with `lessons/general.md`. Then read
    the dated notes since the last hygiene pass (or the last two weeks), the
    newest report folder, and the repository's recent history (`git log`, and
    merged changes).
@@ -55,6 +56,12 @@ today). **Dated files are history and are never edited.**
 | **Pointers** | a link to a report that is not the newest date folder holding that report; a dead link or path | the newer path |
 | **Serves nothing** | a TODO that no part of the north star explains | the item; ask whether to drop it, or which part of the north star it serves |
 | **Nothing serves it** | a part of the north star with no TODO working toward it | that part; propose the TODO |
+| **Lesson written twice** | two lessons with the same action, in one file of `lessons/` or in two | both; merge them into one and keep every dated line |
+| **Missed lesson** | a lesson with a line under **Missed** | the lesson; propose the rule, hook, check or fix that would enforce it |
+| **Enforced lesson** | a lesson that a rule, a check or the code now enforces | what enforces it; remove the lesson and say where it went in today's note |
+| **Wrong lessons file** | an entry under a project that holds in any project, or one in `general.md` that is about one tool | the file it belongs in |
+| **Stale fact** | a fact whose **Checked** is old for something that changes | read the live thing again and update it |
+| **Lessons out of shape** | a lessons file without both sections; an entry missing a field; a ticket number, a name or a date in a lesson's title, **Do** or **Why** | the entry |
 
 The last two checks need a north star. If there is none, say so and skip them.
 Do not invent one: it is agreed in the realign step of `plan-iteration`.

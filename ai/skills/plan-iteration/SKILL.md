@@ -90,7 +90,7 @@ system, not the report alone. Then:
   become Accomplishments. Rejected items get the reason, then are dropped or
   become new TODOs.
 - Record each decision the user made in review under today's `## Notes`,
-  as `**Decided (<user>, <YYYY-MM-DD>):**` with the reason. If a decision changes what the
+  as a `Decided` entry with its fields. If a decision changes what the
   project is for, it feeds into step c.
 - Questions from the report that are still open come first in the planning
   questions.
@@ -322,7 +322,7 @@ or the item stops at a gate.
 
    A plan worked together needs only the first three lines.
 3. **Decisions** made while planning go under today's `## Notes` as
-   `**Decided (<user>, <YYYY-MM-DD>):**`.
+   `Decided` entries.
 4. Run `daily-notes-sync`.
 
 Anything said during planning that the work needs must be written in one of

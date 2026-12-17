@@ -32,7 +32,9 @@ and into TODOs where they imply follow-up ("read the paper they linked").
 The full thread also gets saved verbatim beside the transcript — see below.
 
 `## Meetings` is **always the last section in the page**, and **dated files
-only** — the `current/` rollup has no Meetings section.
+only** — the `current/` rollup has no Meetings section. The daily-notes rules
+give the recap's eight fields; what was shared in the chat goes on its
+**Shared** line.
 
 ## When a fetch fails — retry, then flag what a retry would fix
 

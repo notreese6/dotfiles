@@ -262,7 +262,8 @@ in one sitting, so keep it short.
    TODOs the run uncovered are added. For everything the run left
    blocked, add or update its Blockers entry with its link and every blocker; a
    decision only the user can make is a TODO. Write anything the run learned
-   the hard way under today's `## Notes` as `**Learned:**`.
+   the hard way into `lessons/`, in the file the daily-notes rules name for it,
+   after reading that file.
 3. Rewrite `## State` in `current/` from live data, stamped with the date and
    time, and copy it into today's dated file.
 4. Mark the plan entry `complete`, take the written plan's place out of State's **Plan** bullet, point
