@@ -33,7 +33,7 @@ nearby, or makes a decision the user never saw. So the written plan, not memory,
 decides what happens.
 
 The plan is the active entry under `## Plans` in the dated file that State's
-`Active plan:` line names, together with the In Progress items it lists in
+**Plan** bullet names in brackets, together with the In Progress items it lists in
 `current/<project>.md`, which carry each item's shape.
 
 **Re-read the plan and its items:**
@@ -241,14 +241,14 @@ in one sitting, so keep it short.
 4. **The items worked**, as a checklist (the review checklist format from the
    daily-notes rules): one checkbox item per planned item, with an ID and these
    lines: **Result** (`done`, `partial`, `stopped at gate`, `parked` or `not
-   started`), **Moves** (the north star measure or guardrail it serves; an item
+   started`), **Moves** (the north star metric or guardrail it serves; an item
    that moves none says it is upkeep), **Where** (the branch name or report path,
    with the exact command to see the change, for example
    `git diff main...run/<date>-<time>/<item>`) and **Verified** (how).
 5. **Parked**: work noticed during the run that was not added, because no
-   north star measure or guardrail explains it, each with one line on why. The user
+   north star metric or guardrail explains it, each with one line on why. The user
    drops it or promotes it; the run never adds it on its own.
-6. **What moved**: any north star measure that changed, before and after, with
+6. **What moved**: any north star metric that changed, before and after, with
    its source. If nothing could be measured, say so.
 7. **Not verified**: anything the run could not check against a live system,
    and every guess, labelled as one.
@@ -265,7 +265,7 @@ in one sitting, so keep it short.
    the hard way under today's `## Notes` as `**Learned:**`.
 3. Rewrite `## State` in `current/` from live data, stamped with the date and
    time, and copy it into today's dated file.
-4. Mark the plan entry `complete`, clear State's `Active plan:` line, point
+4. Mark the plan entry `complete`, take the written plan's place out of State's **Plan** bullet, point
    `current/` at the report, and run `daily-notes-sync`.
 
 The review that follows feeds the next `plan-iteration`, whose first step

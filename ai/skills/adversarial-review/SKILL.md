@@ -90,8 +90,8 @@ away.
    checklist the daily-notes rules describe for a report that ends in decisions or
    fixes. Start with one verdict per lens: **on track**, **drifting** or **broken**,
    each with a one-line reason. Then one checkbox item per finding, with the lines,
-   the plain wording and the order those rules give. Index the page in
-   `reports/README.md` and point `current/<project>.md` at it. The user works through
+   the plain wording and the order those rules give. Link the page from an open
+   item in `current/<project>.md`. The user works through
    the list over the day and the agent ticks items as they are done, so the list must
    stay stable.
 

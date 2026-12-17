@@ -111,7 +111,7 @@ Then refresh the two live sections of `current/`:
 ### b. Clean up current/
 
 Run the light pass of `daily-notes-hygiene`, which checks for work already
-done, duplicates, stale In Progress items, wrong markers and out-of-date
+done, duplicates, stale In Progress items, wrong fields and out-of-date
 pointers. Apply changes the evidence proves. Put the rest to the user in the
 planning questions.
 
@@ -183,10 +183,10 @@ Do not rank by size or ease. Ranking, in order:
 1. **Unblocks the user.** Anything that lets the user finish or send something
    when they are back: reviews to respond to, a fix someone is waiting on.
 2. **Commitments the user owes**, by due date, overdue first.
-3. **Moves a north star measure.** Prefer the item that moves the headline
-   measure most, per hour of run time. **Check the claim before ranking on it:**
-   follow the item's output to the measure and confirm it actually changes it.
-   An item that does not move a measure is upkeep or a guardrail; say so, and
+3. **Moves a north star metric.** Prefer the item that moves the headline
+   metric most, per hour of run time. **Check the claim before ranking on it:**
+   follow the item's output to the metric and confirm it actually changes it.
+   An item that does not move a metric is upkeep or a guardrail; say so, and
    rank it as one.
 4. **Removes recurring cost.** Something that fails or needs hand-holding every
    day.
@@ -267,7 +267,7 @@ is parked for the user, not made on the spot.
 **Review the draft before showing it.** Read it as a stranger would and ask:
 does every commitment due in or soon after the window have an item or a reason?
 Is everything running in the window watched? Does each item's input exist by the
-time it starts? Does each "moves a measure" claim hold? Is the window full? Is
+time it starts? Does each "moves a metric" claim hold? Is the window full? Is
 every open decision either answered by the plan or in the questions below? Is
 the review time one the user can keep? Fix what fails, then present it.
 
@@ -305,8 +305,8 @@ or the item stops at a gate.
 
 1. **In `current/<project>.md`:** move the approved items into In Progress,
    in order, each with its "done when" and, if something will be built, its
-   shape indented under it. Put the stretch items at the top of TODOs as
-   `[>] stretch`. Set State's `Active plan:` line.
+   shape under its Detail. Put the stretch items at the top of TODOs, `High`, with
+   "stretch" at the start of their Detail. Add the written plan's place, in brackets, to State's **Plan** bullet.
 2. **In today's dated file, under `## Plans`:** add the plan entry. If an
    earlier plan is still active, mark it `replaced by HH:MM`.
 
@@ -332,13 +332,15 @@ those places. `unattended-run` reads them and nothing else.
 
 The north star is where the project is going when it is finished, written so
 anyone can tell whether a piece of work moves toward it. It sits at the top of
-`current/<project>.md` under `## North Star`. It has four parts and nothing else:
+`current/<project>.md` under `## North Star`. It has five parts and nothing else, each
+under its own `###` heading:
 
 | Part | What it says | Shape |
 |---|---|---|
+| **Motivation** | What problem this solves: what is wrong today for the people it serves, and why that matters | 2-4 sentences about today; a fact, not a plan |
 | **Vision** | What is true for the people it serves when the project has done its job | 2-4 sentences, present tense, as if already done |
 | **Scope** | What the project covers: systems, components, teams, platforms | a short list; everything in scope stays listed, done or not |
-| **Measures** | How we would know we are there | metric, baseline (value, date, source), target and the reason for it |
+| **Metrics** | How we would know we are there | each metric with its baseline (value, date, source), its target and the reason for the target |
 | **Guardrails** | What must stay true on the way | constraints the work never trades away |
 
 The vision is about the people it serves, not the machinery. "A library
@@ -357,7 +359,7 @@ vision. "A mobile app backed by a search index" is how it is built.
   index is a TODO. Name the outcome the feature delivers instead.
 - **Dates, owners, ticket IDs, names of changes.**
 
-A measure with no baseline yet still goes in, marked `XXX - TODO: not measured
+A metric with no baseline yet still goes in, marked `XXX - TODO: not measured
 yet`, and measuring it becomes a TODO. A target needs a reason: who set it,
 and what it is anchored to. Prefer scope the project can grow into: what it
 does first, and the wider set it is built to serve. A north star that changes

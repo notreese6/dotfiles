@@ -23,8 +23,8 @@ load explicitly at the top of every session.
 
 **Never block on a human.** Nobody is watching. Do not ask clarifying questions
 or wait for approval. When you hit something that needs a decision, write it as an
-`[!] [AUTORUN]` TODO naming exactly what the decision is and what you would have
-asked, then pick up the next piece of work that does not depend on it. An agent
+`[AUTORUN]` TODO, `High` and due today, naming exactly what the decision is and what
+you would have asked, then pick up the next piece of work that does not depend on it. An agent
 that stops on a prompt does nothing until someone finds it hours later.
 
 **Stay inside the writable workspace.** Write only to what the site rules
@@ -46,8 +46,8 @@ the assembled rules file that other machines read as their own instructions. If
 work produces a fact that belongs in the global rules, write it into the notes as a
 TODO for an interactive machine.
 
-**Tag every note entry `[AUTORUN]`**, placed after any TODO marker:
-`- [>] [AUTORUN] ...`. This separates unattended work from the human's entries in
+**Tag every note entry `[AUTORUN]`**, at the start of its text; on an open item
+that is the start of its title: `- **[AUTORUN] ...**`. This separates unattended work from the human's entries in
 shared notes. Tag each bullet as you write it, not in a cleanup pass.
 
 **Memory here is local.** Agent memory on this machine stays on local disk;
@@ -69,7 +69,7 @@ Do this in order before anything else:
 5. Present a status block:
    - Today's date and machine role
    - One-line summary per active project derived from the rollups
-   - Any `[!]` items due within 7 days or overdue (first occurrence in this
+   - Any items whose Due is within 7 days or past (first occurrence in this
      session per project only — do not repeat on later prompts)
    - MCP connectivity summary (see Phase 2)
 6. **Stop and wait.** Do not guess at what work to do; do not start anything.
@@ -118,7 +118,7 @@ Before starting, restate in your own words:
 
 Once you have "go": run until the work is exhausted or the user stops you. Update
 the daily notes as findings land; never wait for the user mid-run; park any
-decision that needs a human as an `[!] [AUTORUN]` TODO and keep moving.
+decision that needs a human as an `[AUTORUN]` TODO, `High` and due today, and keep moving.
 
 ## Phase 5 — When the run produces something big
 

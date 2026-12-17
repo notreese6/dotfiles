@@ -14,7 +14,7 @@ description: >-
 # Daily notes — the full procedure
 
 The always-on rules carry what makes a note *correct*: where the notes live,
-which file, the section headings, the TODO markers, reconciling `current/`. This
+which file, the section headings, the fields on an open item, reconciling `current/`. This
 carries what makes one *good*, and the parts only needed occasionally.
 
 If you are just logging work that landed, the always-on rules are enough. Reach
@@ -56,7 +56,7 @@ The rate limit clears within hours and one re-fetch recovers everything, so a
 person is queued to be interrupted for something a retry would have fixed.
 Reading the chat is not enough on its own; the recap also needs a route back to it.
 
-So when a fetch fails, say so **in the recap** *and* leave a `[>]` in
+So when a fetch fails, say so **in the recap** *and* leave a `High` TODO in
 `current/<project>.md` naming the fetch, not the person. Re-reading a note does
 not re-run anything — only a TODO framed as an action gets performed.
 
@@ -108,8 +108,9 @@ carry the full layout.
   another note ever links to.
 - **Prototypes and data live beside the prose that discusses them**, in the same dated
   folder. Splitting them out is what breaks the bare-filename cross-references.
-- **The dated note records that the report landed, and points at its file.** The
-  standing pointer lives in `current/<project>.md` and moves to each new version.
+- **The dated note records that the report landed, and points at its file.** An open
+  item in `current/<project>.md` that depends on the report links to it. There is no
+  index of reports to update.
 - **Never file a report under `transcripts/`** — that is meeting transcripts only.
 
 ## Backfilling, and dating things you did not watch happen
@@ -124,13 +125,6 @@ was or which day it happened on.
   timestamps in tool output as the authoritative timeline. Record commit-anchored
   work under its commit date; mark diagnosis and other non-commit work, which has
   no timestamp, as approximate.
-
-## Markdown safety
-
-In note content, wrap any path, template, or placeholder containing angle
-brackets in backticks — `<date>`, `<project>`, or a whole template like
-`<notes>/<date>/<project>.md`. A raw `<word>` is parsed as an HTML tag by the
-renderer and silently breaks the line.
 
 ## Reading daily-notes-sync
 
@@ -175,15 +169,15 @@ the next sync. Do not retry in a loop, and do not treat it as a reason to stop.
 
 ## Why the surfacing rule is session-scoped
 
-`[!]` items and anything dated within 7 days are surfaced once per session per
+Items whose Due is within 7 days or past are surfaced once per session per
 project, not per prompt, and with no stored timestamp. A "last surfaced" stamp in
 `current/<project>.md` would rewrite the file every time it is merely *read*,
 manufacturing cross-machine sync conflicts for no benefit. A session is already
 about a work block, so once per session lands near once or twice a day on its own.
 
-## Why the markers exist at all
+## Why every item carries a Priority and a Due
 
 A deadline written into prose is invisible. As an ordinary sentence in an
 ordinary bullet, it reads exactly like a note about something already finished,
-and nobody notices it until it is close. The marker and the date exist so a time-sensitive
+and nobody notices it until it is close. The two fields exist so a time-sensitive
 item announces itself instead of waiting to be re-read.

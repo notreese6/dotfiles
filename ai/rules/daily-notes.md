@@ -45,9 +45,9 @@ Where to look, in order:
 3. **`<notes>/current/` as a listing** — when the project name is uncertain, this
    is the list of every project with open work.
 4. **`<notes>/reports/<project>/<YYYY-MM-DD>/`** — the standing multi-file deliverables.
-   Reached from the pointer in `current/<project>.md`, not by browsing;
-   `reports/README.md` indexes them. Open one only when a rollup points you at it,
-   and read the **newest** date folder that holds it — that is the current version.
+   List `reports/<project>/` to see what exists; an open item that depends on a
+   report links to it. Read the **newest** date folder that holds a report — that
+   is the current version.
 
 **Run `daily-notes-sync pull` first.** Another machine may have written since
 this one last synced, and answering from stale notes is worse than answering
@@ -58,67 +58,226 @@ a repository, read it anyway; it is still the notes.
 notes for that project" and "the configured path is empty" are three different
 answers, and only the first is ever surprising.
 
-## Prioritizing TODOs — markers, dates, and when to surface them
+## Open items — the same fields on every item, a priority and a due date
 
-Every item under `## TODOs`, `## Blockers` and `## In Progress` carries one of four
-markers. They sort in this order, and each of those lists is **always** written sorted:
+Every item under `## TODOs`, `## Blockers` and `## In Progress` in
+`current/<project>.md` is a bullet whose first line is only its bold title, followed by
+the same fields in the same order, one per sub-bullet. **No field is ever left out: one
+that does not apply is written `N/A`.** The page is read by people and parsed by tools,
+and a missing line cannot be told from a forgotten one.
 
-| Marker | Means | Date |
-|---|---|---|
-| `[!]` | **URGENT** — a hard deadline inside 7 days, or blocked/blocking someone right now | **required** |
-| `[>]` | **NEXT** — the thing to pick up next. Important, no hard date | optional |
-| `[ ]` | **OPEN** — real work, will happen, not next | optional |
-| `[~]` | **LATER** — worth keeping, no commitment | none |
+| Field | Value |
+|---|---|
+| **Priority** | `High`, `Normal` or `Low` |
+| **Due** | `YYYY-MM-DD`, or `N/A` |
+| **Since** | the day the item was raised, as `YYYY-MM-DD` |
+| **Link** | the full URL of its review, request or ticket, or `N/A` |
+| **Done when** | how anyone can check it is finished |
+| **Detail** | whatever else is needed to act on it, as text or sub-bullets, or `N/A` |
+
+A blocked item carries four more, between **Done when** and **Detail**: **Checked**,
+**Blocked by**, **Cleared** and **Next**. The `current/` section below says what goes
+in each.
 
 ```markdown
 ## TODOs
-- [!] by 2030-01-15 — finish the auth migration on both services (ticket 1234)
-- [!] blocked — post the unblock note on the review that has been stuck a week
-- [>] commit + MR the retry-loop timeout fix
-- [ ] pull the unclaimed triage queue
-- [~] prune the backup directory
+
+- **Finish the auth migration on both services**
+  - **Priority:** High
+  - **Due:** 2030-01-15
+  - **Since:** 2030-01-02
+  - **Link:** https://tracker.example.org/issues/1234
+  - **Done when:** both services accept the new token and reject the old one
+  - **Detail:** N/A
+- **Prune the backup directory**
+  - **Priority:** Low
+  - **Due:** N/A
+  - **Since:** 2029-12-20
+  - **Link:** N/A
+  - **Done when:** nothing in it is older than 90 days
+  - **Detail:** it grows on every install run, and nothing removes old copies
 ```
 
-**Sort order within a tier:** dated items first, by date ascending, then undated
-items by priority, the one that matters most first. A new item goes at its rank,
-never at the end because that is the easy edit, and an item whose priority changed
-moves to its new rank. Items that tie keep the order they were already in, so
-re-sorting never churns a line that did not need to move.
+**Priority is how much it matters; Due is when.** `High` is what to pick up next,
+`Normal` is real work that will happen, `Low` is worth keeping with no commitment.
+There is no "urgent" level to write down. **An item is urgent when its Due is within 7
+days or past**, and that is worked out when the page is read, so nothing is rewritten as
+a date approaches. Something that is blocking a person today and has no deadline of its
+own gets today's date as its Due.
 
-**Dates are the mechanism, not decoration.** Write `by YYYY-MM-DD` immediately
-after the marker — that is what makes a deadline greppable and sortable. Convert
-"end of June" or "next Friday" to a real date as you write it; a relative date in
-a note read three weeks later is worse than no date at all.
+**Sort order:** `High`, then `Normal`, then `Low`. Within a level, dated items first,
+earliest first, then undated items, the one that matters most first. A new item goes at
+its rank, never at the end because that is the easy edit, and an item whose priority
+changed moves to its new rank. Items that tie keep the order they were already in, so
+re-sorting never churns a line that did not need to move. `## Blockers` and
+`## In Progress` sort the same way. How the work went is told in the dated notes, not by
+the order of the list.
 
-- A dated item **promotes to `[!]` on its own** once it is within 7 days.
-- Past its date it becomes `[!] OVERDUE since YYYY-MM-DD`. Never leave a stale
-  `by` date sitting there looking like it is still ahead.
+**Dates are the mechanism, not decoration.** Convert "end of June" or "next Friday" to
+a real date as you write it; a relative date in a note read three weeks later is worse
+than no date at all.
 
-**`[!]` is almost never** — the same discipline as the `[!]` log tag. If six
-things are urgent then none of them are, and the surfacing below becomes
-wallpaper that gets scrolled past. `[>]` is where "important" normally lives.
-Before marking something `[!]`, ask whether it should stop me mid-scroll.
+**No brackets on an open item.** `- [ ]` is a task box in markdown. A viewer shows
+anything else between the brackets as a ticked box, and one click on it rewrites the
+line. A checkbox is for a list a person ticks (a review, a plan), and nowhere else.
 
 **Surfacing — once per session per project, not once per prompt.** The first time
 a session touches a project (reading its notes, writing them, or doing work that
-belongs to it), surface that project's `[!]` items and anything dated within 7
-days. Nothing else, and not again in that session unless something changes or I
-ask for it.
+belongs to it), surface that project's items whose Due is within 7 days or past.
+Nothing else, and not again in that session unless something changes or I ask for it.
 
-**`## Blockers` and `## In Progress` use the same markers and the same sort**, so
-one scan finds everything and the most urgent entry is always first. How the work
-went is told in the dated notes, not by the order of the list. Mark an in-progress
-item `[!]` when it is blocked or has a date bearing down on it.
+**How to apply:** write every field whenever you add an item to `current/`, and when you
+touch any item in one of those lists, re-sort that whole list before saving. When a date
+comes up in conversation ("the migration is the 15th"), put it in the item's Due right
+then.
 
-**How to apply:** assign a marker whenever you add or touch a TODO, blocker or
-in-progress item — never write a bare `- ` bullet under those headings. When you
-touch any item in one of those lists, re-sort that whole list before saving. When a date comes up in conversation ("the
-migration is the 15th"), convert it to `by YYYY-MM-DD` and attach it right then.
+**Open items live only in `current/` — a dated file never lists them.** These fields
+apply to `current/<project>.md` alone. An older `<date>/<project>.md` may still hold a
+`## TODOs` section: it is history, it says nothing about what is open now, and it is
+never edited. Reconcile `current/`, never the archive.
 
-**Dated files are history — never re-prioritize them.** These markers apply to
-`current/<project>.md` and to newly written entries. A past `<date>/<project>.md`
-records what was true that day; if something was a TODO then, it stays a TODO
-there even though it has since been done. Reconcile `current/`, never the archive.
+## Notes have to open cleanly in a markdown viewer
+
+The notes are read in a markdown viewer as well as in a terminal, and several
+ordinary characters mean something to it. Text that trips one of these is hidden or
+turned into something else, with no error:
+
+| Written as | What the viewer does | Write instead |
+|---|---|---|
+| a bare `<project>` or `<date>` | reads it as a tag and hides it | put it in backticks, or write the real name |
+| anything but a space or `x` inside `- [ ]` | shows a ticked box | only `- [ ]` and `- [x]`, and only on a list a person ticks |
+| `#name`, such as a chat channel | makes it a tag | backticks |
+| two `$` on one line | renders what is between them as maths | backticks, or the word |
+| `*` in a file pattern such as `*.md` | starts italics | backticks |
+| double square brackets around text | makes it a link to a page | never in prose |
+| `---` as the first line of a file | reads what follows as properties | start with the title |
+| a paragraph or a bullet broken across several lines | shows every break, so lines end after two or three words | one paragraph, one line; one bullet, one line |
+| a table with no blank line above it | shows the rows as plain text | a blank line before and after every table |
+| a date or a remark after a heading's name | puts all of it in the outline and the heading | the heading holds its name only; the rest goes on the line below |
+
+**How to apply:** anything that is a path, a pattern, a placeholder, a command or a
+name with a symbol in it goes in backticks. After writing a note, look for the
+characters in the first column above that are not inside backticks.
+
+## What the two files look like — and nothing else goes in them
+
+Both files have a fixed shape. A page that grows its own sections, an introduction or a
+note beside a heading stops being readable by a person skimming it and by a tool parsing
+it, and it is the first thing to look broken in a viewer.
+
+**The live page, `current/<project>.md`:**
+
+```markdown
+# recipe-app
+
+**Owner:** Sam
+
+## North Star
+
+### Motivation
+
+The shopping list is wrong whenever two recipes share an ingredient, so people fix it by hand.
+
+### Vision
+
+Nobody edits the shopping list by hand.
+
+### Scope
+
+Planning a week of meals and making one shopping list from it. Nutrition advice is not part of it; `pantry-app` has that.
+
+### Metrics
+
+| Metric | Baseline | Target | Why that target |
+|---|---|---|---|
+| Lists needing a hand fix | 4 in 10, 2030-01-10, counted on 10 saved weeks | 0 | the list is what people use |
+
+### Guardrails
+
+- Never drop an item to make the list shorter.
+
+## State
+
+2030-01-15 16:40 CET
+
+- **Where it stands:** the list adds up shared ingredients and leaves out what is in the cupboard. Sorting by aisle is not started.
+- **Working:** adding up shared ingredients; leaving out cupboard items.
+- **Not working:** one food under two names still gives two lines.
+- **Numbers:** lists needing a hand fix, 1 in 10 (counted 2030-01-15 on 10 saved weeks).
+- **Plan:** get the list right for a full week of meals before adding anything new.
+- **Next:** show one food under one name; then ask Priya which units recipes use.
+
+## Blockers
+
+None.
+
+## In Progress
+
+- **Show one food under one name**
+  - **Priority:** High
+  - **Due:** N/A
+  - **Since:** 2030-01-14
+  - **Link:** N/A
+  - **Done when:** "scallion" and "green onion" give one line
+  - **Detail:** N/A
+
+## TODOs
+
+None.
+
+## Reference
+
+- **Aisle map:** https://files.example.org/aisle-map
+```
+
+**The dated note, `<date>/<project>.md`:**
+
+```markdown
+# recipe-app - 2030-01-15
+
+## State
+
+2030-01-15 16:40 CET
+
+- **Where it stands:** the list adds up shared ingredients and leaves out what is in the cupboard. Sorting by aisle is not started.
+- **Working:** adding up shared ingredients; leaving out cupboard items.
+- **Not working:** one food under two names still gives two lines.
+- **Numbers:** lists needing a hand fix, 1 in 10 (counted 2030-01-15 on 10 saved weeks).
+- **Plan:** get the list right for a full week of meals before adding anything new.
+- **Next:** show one food under one name; then ask Priya which units recipes use.
+
+## Plans
+
+None.
+
+## Accomplishments
+
+- **Cupboard items are left off the list.** Lists needing a hand fix: 4 in 10 -> 1 in 10, measured on 10 saved weeks.
+
+## In Progress
+
+- One food under one name: the name table matches two names for one food. Plurals still give two lines.
+
+## Notes
+
+**Decided (Sam, 2030-01-15):** convert amounts to grams before adding, because cups and millilitres cannot be summed.
+
+## Meetings
+
+None.
+```
+
+The rules for both:
+
+- **The first line is the title and nothing more:** `# ` and the project's name as it is in the file name, and for a dated note ` - ` and the date. On the live page the next line names the owner, and then the first section. There is no introduction.
+- **Exactly these sections, with exactly these names, in this order, all of them present.** A section with nothing in it says `None.` A part of the north star nobody has written says `Not written yet.`
+- **No other section.** The one exception is `## Reference` on the live page, always last and only when needed, for standing facts that are not open items: a link, a host name, how to run something. What was resolved, settled, handed off or learned is history, and goes in the dated notes or a report.
+- **A heading holds its name only.** The time State was written goes alone on the first line under the heading, then a blank line, then the bullets.
+- **The line under the live page's title names the owner:** the one person answerable for the project. It is `**Owner:**` and a name. When parts of the project have different owners, each name is followed by its part. When nobody has said, it is `Not written yet.`
+- **The north star has five parts, each under its own `###` heading, and nothing else:** Motivation (what problem this solves), Vision, Scope, Metrics and Guardrails. Together they say what the project is, so nothing else on the page describes it. When the north star was agreed, and by whom, is a `Decided` line in that day's dated note.
+- **An older file is not rewritten to fit.** A dated note from before this shape stays as it is; a live page is brought into shape when it is next tidied.
+
+**How to apply:** when you create either file, copy the shape above and fill it in. When you are about to add a heading that is not in it, the content belongs in one of the sections that is, or in a report.
 
 ## Daily notes upkeep (nudge after a big task)
 
@@ -155,8 +314,11 @@ the same document because there was nowhere else for the next version to go.
   report said on that day — history, like a dated note.
 - Do not rename files when copying forward or moving a report in — the
   cross-references depend on those names.
-- `current/<project>.md` points at the report's newest file path, and is updated when a
-  new version lands. `reports/README.md` indexes every report.
+- **There is no index of reports, and no standing pointer to the newest one.** The
+  folders already say project, date and file; a report says what it is in its opening
+  lines; and the dated note records that it landed, with its path. An open item in
+  `current/<project>.md` that depends on a report links to it like any other link. An
+  index kept by hand repeats the dated notes and drifts from them.
 
 **Reports that end in decisions or fixes use the checklist format.** A digest of
 things to decide, a review's findings, a plan: each is worked through over a day with
@@ -214,7 +376,7 @@ and wide tables with a cramped last column are how these became unreadable.
 - **Prefer lists to tables.** A table is for short, comparable values only: at most
   four columns, no `#` column (the ID lives in the item), no cell longer than a short
   phrase. A name with a link, or anything longer, is a list item.
-- **Most recommended first.** Sort the items by how strongly you recommend doing them, the strongest first, and say at the top of the page that this is the order. Severity is a line on each item, not the order. An item with a deadline and nothing to fix (a plan to agree, a draft to send) goes first. Every item of new work says which north star measure or guardrail it serves; work that serves none goes under a *Parked* group and is not added to the list.
+- **Most recommended first.** Sort the items by how strongly you recommend doing them, the strongest first, and say at the top of the page that this is the order. Severity is a line on each item, not the order. An item with a deadline and nothing to fix (a plan to agree, a draft to send) goes first. Every item of new work says which north star metric or guardrail it serves; work that serves none goes under a *Parked* group and is not added to the list.
 - **After the items come *Settled*, *Not checked*, *Where to look* and *Log*.** Leave a
   place for what the template did not expect, such as an *Added later* group.
 - **Working through it is the point.** When an item is finished, in the same turn:
@@ -226,29 +388,49 @@ and wide tables with a cramped last column are how these became unreadable.
 **Pick the right project (every update):** before writing any of these files, decide which project the work actually belongs to — do NOT assume it's the session's origin project. A session that started on one project (e.g. recipe-app) may turn to a different project, or touch several at once. File under the matching `<project>.md` (or `general.md`); if the work spans a group of projects, update each one's files. That is *which* project; step 2 of the procedure below is what it is *called*, and both have to be right.
 
 **`current/` live rollup:** `<notes>/current/<project>.md` is the single "what's open right now" view for each project. It holds no Accomplishments (those are the dated history), and these sections, in this order:
-- `## North Star` (optional) — the end state every TODO works toward. Agreed with the user at the start of each `plan-iteration` and changed nowhere else.
-- `## State` — stamped with date and time and **rewritten in place** (never appended to): how the project stands, as one bullet per topic, each with a bold lead-in and a line or two, then where to look next and the newest report. It is read at a glance, so a reader finds a topic by its lead-in; it is not a paragraph. A copy goes into that day's dated file, so states can be compared over time.
-- `## Blockers` — **one entry per blocked item**, sorted by marker like the TODOs, in this format (bullets, never a table, so it stays readable):
+- `## North Star` — the problem the project solves and the end state every TODO works toward. Agreed with the user at the start of each `plan-iteration` and changed nowhere else.
+- `## State` — what is true of the project right now, for someone who has thirty seconds. The date, time and time zone it was written, alone on the first line, then exactly these six bullets, in this order, each one line of at most two sentences:
+  - **Where it stands:** the project in a sentence or two.
+  - **Working:** what someone can rely on today.
+  - **Not working:** what is broken or degraded today, or `Nothing known.`
+  - **Numbers:** the north star's metrics as last read, each with the day it was read, or `Not measured yet.`
+  - **Plan:** what the project is driving at right now, in one sentence: the current goal or phase, such as "get the list right before adding anything new". When a written plan is active, its place follows in brackets: `(written plan: <YYYY-MM-DD>/<project>.md, Plans, HH:MM)`.
+  - **Next:** the next one to three things to pick up, in order, each named by what it is. Never a pointer such as "the first In Progress item": a reader should not have to scroll to learn what comes next.
+
+  What keeps it short:
+  - **It is rewritten whole, from the live facts, every time.** Never add a bullet, and never edit one bullet and note when: a State with "rewritten on" in it has stopped being a State.
+  - **Present tense only.** A sentence about something that happened (merged, shipped, read, sent, decided) is an Accomplishment or a `Decided` line in the dated note. The test for every sentence: *is it true right now, and would it still be worth saying next week if nothing changed?*
+  - **Nothing a reader has to look up.** No commit, review, build or ticket number, no path, and no date except the one on the first line and the day a number was read. Those belong to the item or the dated note the sentence is about.
+  - **Nothing that has another home.** An open thing is an item in one of the three lists. A standing fact (where a file lives, how to run something) goes under `## Reference`. A report is linked from the item that depends on it.
+  - **About 120 words in all.** A State that is longer is carrying history.
+
+  A copy goes into that day's dated file, so states can be compared over time.
+- `## Blockers` — **one entry per blocked item**, sorted like the TODOs, with all ten fields (bullets, never a table, so it stays readable):
   ```markdown
-  - [!] **<the item>**
-    - **Link:** <full URL>
-    - **Since:** <YYYY-MM-DD>
-    - **Checked:** <YYYY-MM-DD HH:MM> -- <what was read: who has voted, a ticket's status>
+  - **Sort the shopping list by aisle**
+    - **Priority:** High
+    - **Due:** N/A
+    - **Since:** 2030-01-14
+    - **Link:** https://tracker.example.org/issues/4821
+    - **Done when:** the list follows the shop's aisle order
+    - **Checked:** 2030-01-15 09:10 -- no aisle map in the shared folder yet
     - **Blocked by:**
-      - <person, team or group>: <what is needed from them, and when it was asked>
-      - <another item that has to land first>: <its link>
-    - **Cleared:** <blockers already out of the way, with the date>
-    - **Next:** <what happens once the last blocker clears>
+      - Priya: the aisle map, asked 2030-01-14
+      - the unit table has to land first: https://tracker.example.org/issues/4790
+    - **Cleared:** N/A
+    - **Next:** build the sort once the map is here
+    - **Detail:** N/A
   ```
+  **Checked** is when the facts were last read from the live system and what was read. **Blocked by** names each person, team or item it waits on, what is needed from them and when it was asked. **Cleared** lists the blockers already out of the way, with the date. **Next** is what happens once the last blocker clears.
   - **List every blocker.** An item is blocked until the last one clears; getting past one is not unblocking it. When a blocker clears, move it to Cleared, then re-read the item's own description, every other ask made for it, and what it depends on before saying it is unblocked. A dependency on another item is a blocker, and that item's entry says what it unblocks.
   - **Blocked means waiting on someone or something outside your control.** A decision only you can make is a TODO, not a blocker.
   - **Checked** says when the facts that go stale (who has voted and whether a vote is stale, a ticket's status) were last read from the live system. An old Checked on a fast-moving fact makes the entry suspect.
   - The entry stays until the item lands or is dropped; then it leaves, and the dated Accomplishment that records the outcome keeps the link. Every item waiting on a review, request or ticket carries its **full URL**; an entry with no live link is either not a blocker or is missing its link.
-- `## In Progress` and `## TODOs` — one entry per item, in the same shape as a blocked item without the Blocked-by list: a bold title, **Link** when there is one, **Since**, and **Done when**. An entry carries what is needed to act on it and is not cut down by hand; the hygiene pass moves accumulated history into the dated notes and leaves a pointer. An In Progress item that something will be built for carries its **shape** indented under it — purpose, what gets built, what it reuses, what is not built, the decisions, and how we will know it is done — so working on it together and an unattended run build the same thing. When a plan is active, State names it: `Active plan: <YYYY-MM-DD>/<project>.md, Plans, HH:MM`.
+- `## In Progress` and `## TODOs` — one entry per item, with the six fields every open item carries: **Priority**, **Due**, **Since**, **Link**, **Done when** and **Detail**. An entry carries what is needed to act on it, under **Detail**, and is not cut down by hand; the hygiene pass moves accumulated history into the dated notes and leaves a pointer. An In Progress item that something will be built for carries its **shape** as sub-bullets of **Detail** — purpose, what gets built, what it reuses, what is not built, the decisions, and how we will know it is done — so working on it together and an unattended run build the same thing. When a written plan is active, State's **Plan** bullet names it in brackets: `(written plan: <YYYY-MM-DD>/<project>.md, Plans, HH:MM)`.
 
-**One home per item.** Every open item lives in exactly one of `## In Progress`, `## Blockers` or `## TODOs`, and moves between them as its state changes: not started is a TODO; being worked on is In Progress; waiting on something outside your control is a Blocker, and it returns to In Progress when the last blocker clears. Moving an item is cutting and pasting its entry, which keeps its link and its pointer to history. An item that is finished or dropped leaves `current/` altogether and is recorded in the dated file for the day it finished, as an Accomplishment (or, for a drop, a note of the decision); `current/` never keeps a completed item, ticked off or not.
+**One home per item.** Every open item lives in exactly one of `## In Progress`, `## Blockers` or `## TODOs`, and moves between them as its state changes: not started is a TODO; being worked on is In Progress; waiting on something outside your control is a Blocker, and it returns to In Progress when the last blocker clears. Moving an item is cutting and pasting its entry, which keeps its link and its pointer to history; an item that becomes blocked gains the four blocker fields, and loses them when the last blocker clears. An item that is finished or dropped leaves `current/` altogether and is recorded in the dated file for the day it finished, as an Accomplishment (or, for a drop, a note of the decision); `current/` never keeps a completed item, ticked off or not.
 
-**Capturing TODOs (any session, any project — this is global):** Whenever you raise, change, or finish a TODO in conversation — *not only* when a big task completes — immediately reflect it in BOTH that project's `current/<project>.md` and today's `<date>/<project>.md` TODOs, filed under the right project. This whole notes system is global across all sessions and projects: a TODO about a different project (even one raised mid-session here) is captured under *that* project, not the session's origin project.
+**Capturing TODOs (any session, any project — this is global):** Whenever you raise, change, or finish a TODO in conversation — *not only* when a big task completes — immediately reflect it in that project's `current/<project>.md`, filed under the right project. Today's dated file gets no copy: a TODO written there is never read again and does not say what became of the item, and the live entry's **Since** line already carries the day it was raised. This whole notes system is global across all sessions and projects: a TODO about a different project (even one raised mid-session here) is captured under *that* project, not the session's origin project.
 
 **Procedure, every time:**
 1. **Run `daily-notes-sync pull`.** These notes are shared between machines, so the file on this one can be stale before you open it. It commits nothing, so it is safe at any point. If it names a file you are about to write, re-read that file and reconcile — do not overwrite it with what you had in mind before you knew.
@@ -263,17 +445,18 @@ and wide tables with a cramped last column are how these became unreadable.
 
 **Why step 2 comes before everything else:** one project logged under two names (`dotfiles` and `dotfiles-ai`, `recipe-app` and `recipe_app`) splits its history in two, and neither half ever says so. The reconcile in step 5 then reconciles the *other* file — the new name's file has no open TODOs to contradict, so it reads as a clean project while the real one silently stops being updated. It is the one mistake here that looks more correct the longer it goes on.
 
-**Sections (use these exact headings):**
+**Sections (use these exact headings):** all of them, in this order; one with nothing in it says `None.`
 - `## State` (first) — that day's copy of the `current/` State paragraph, replaced through the day as it changes, so the last version is the day's closing state. Lets any two days be compared.
-- `## Plans` (when a plan was written that day) — one `### HH:MM — <together | unattended | together, then unattended> — active` entry per plan, written by `plan-iteration`. A plan names the In Progress items it covers, in order, and adds only what belongs to the plan: the window, the stretch items, and for an unattended stretch the approved writes over the network, what each item stops before, the limits, where alerts go, and how results leave the machine. It never restates an item's shape — that lives in `current/`. When the plan is finished or replaced, its status changes to `complete` or `replaced by HH:MM`. That status line is the one thing a past day's file may have changed, so a plan that ran past midnight is closed where it was written.
+- `## Plans` — when a plan was written that day, one `### HH:MM — <together | unattended | together, then unattended> — active` entry per plan, written by `plan-iteration`. A plan names the In Progress items it covers, in order, and adds only what belongs to the plan: the window, the stretch items, and for an unattended stretch the approved writes over the network, what each item stops before, the limits, where alerts go, and how results leave the machine. It never restates an item's shape — that lives in `current/`. When the plan is finished or replaced, its status changes to `complete` or `replaced by HH:MM`. That status line is the one thing a past day's file may have changed, so a plan that ran past midnight is closed where it was written.
 - `## Accomplishments` — short: what was achieved, how, and the workflow/approach, a sentence or two each. **Carry a metric and the scope wherever they exist** — see the section below.
-- `## In Progress` — what we're actively working on and how we've approached it (path taken, findings, blockers); may be longer.
-- `## TODOs` — identified work not yet started.
+- `## In Progress` — the day's record of work that has not landed yet: what was tried, what was found, what it is waiting on. Plain bullets with none of an open item's fields; may be longer. It is that day's story, not the list of what is open.
 - `## Notes` — anything worth keeping that is not one of the above, written out in full. Two fixed lead-ins make the important kinds greppable across every day:
   - `**Decided (<who>, YYYY-MM-DD):**` — a decision and the reason for it. `grep -h -A4 '\*\*Decided (' <notes>/*/<project>.md` lists every decision for export.
   - `**Learned:**` — something that cost time or surprised us, and what to do about it next time.
   Anything else is a plain note, with no lead-in. Decisions and lessons go here even when the day's Accomplishments mention the work, because an Accomplishment's text is about what landed, not about what was decided or learned along the way.
 - `## Meetings` (**always the last section in the page**) — recap of any meetings that day: attendees, what was decided, action items. **Dated files only — the `current/` rollup has no Meetings section.**
+
+**A dated file has no `## TODOs` and no `## Blockers`.** What is open lives in `current/` and nowhere else; the dated file says what happened that day. An action item from a meeting is written into `current/`, and the recap names it.
 
 ## Put a number on it — Accomplishments carry metrics and scope
 
