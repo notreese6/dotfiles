@@ -3,18 +3,18 @@ name: daily-notes
 module: daily-notes
 description: >-
   Use whenever writing, reading, reconciling or syncing the daily notes — logging
-  work that just landed, recapping a meeting, updating a project's current/
-  rollup, backfilling past days, or working out what daily-notes-sync just told
+  work that just landed, recapping a meeting, updating a project's live
+  page, backfilling past days, or working out what daily-notes-sync just told
   you. Carries the meeting-recap procedure, transcript saving, the sync output
   table and conflict handling, backfill/dating rules, and markdown safety. Fires
   on: log this, update daily notes, write up the meeting, recap, reconcile
-  current/, daily-notes-sync said, backfill, what happened on.
+  the live page, daily-notes-sync said, backfill, what happened on.
 ---
 
 # Daily notes — the full procedure
 
 The always-on rules carry what makes a note *correct*: where the notes live,
-which file, the section headings, the fields on an open item, reconciling `current/`. This
+which file, the section headings, the fields on an open item, reconciling the live page. This
 carries what makes one *good*, and the parts only needed occasionally.
 
 If you are just logging work that landed, the always-on rules are enough. Reach
@@ -32,7 +32,7 @@ and into TODOs where they imply follow-up ("read the paper they linked").
 The full thread also gets saved verbatim beside the transcript — see below.
 
 `## Meetings` is **always the last section in the page**, and **dated files
-only** — the `current/` rollup has no Meetings section. The daily-notes rules
+only** — the live page has no Meetings section. The daily-notes rules
 give the recap's eight fields; what was shared in the chat goes on its
 **Shared** line.
 
@@ -59,13 +59,13 @@ person is queued to be interrupted for something a retry would have fixed.
 Reading the chat is not enough on its own; the recap also needs a route back to it.
 
 So when a fetch fails, say so **in the recap** *and* leave a `High` TODO in
-`current/<project>.md` naming the fetch, not the person. Re-reading a note does
+`projects/<project>/live.md` naming the fetch, not the person. Re-reading a note does
 not re-run anything — only a TODO framed as an action gets performed.
 
 ## Also save the full transcript — and the full chat
 
 In addition to the recap, save the meeting's full transcript **verbatim** to
-`<notes>/<date>/transcripts/<meeting-slug>.md` — a short header (meeting,
+`<notes>/daily/<date>/transcripts/<meeting-slug>.md` — a short header (meeting,
 date/time, attendees, recording link) followed by the raw transcript.
 
 **Then append the full chat, verbatim, to the same file** under a
@@ -100,8 +100,8 @@ return a 403 — note that in the recap rather than leaving an empty file.
 ## Saving a report — not a transcript, not a daily note
 
 A report is a grouped **set** of files (an index, numbered parts, sometimes prototypes
-and data), not one document. It goes in `<notes>/reports/<project>/<YYYY-MM-DD>/` —
-the project's name as in `current/`, and the day that version was written. To update a
+and data), not one document. It goes in `<notes>/projects/<project>/artifacts/<YYYY-MM-DD>/` —
+the name of the project's folder, and the day that version was written. To update a
 report, copy its files from the newest date folder that holds them into today's folder
 and edit the copies; never edit an older date folder unless asked. The daily-notes rules
 carry the full layout.
@@ -111,7 +111,7 @@ carry the full layout.
 - **Prototypes and data live beside the prose that discusses them**, in the same dated
   folder. Splitting them out is what breaks the bare-filename cross-references.
 - **The dated note records that the report landed, and points at its file.** An open
-  item in `current/<project>.md` that depends on the report links to it. There is no
+  item in `projects/<project>/live.md` that depends on the report links to it. There is no
   index of reports to update.
 - **Never file a report under `transcripts/`** — that is meeting transcripts only.
 
@@ -173,7 +173,7 @@ the next sync. Do not retry in a loop, and do not treat it as a reason to stop.
 
 Items whose Due is within 7 days or past are surfaced once per session per
 project, not per prompt, and with no stored timestamp. A "last surfaced" stamp in
-`current/<project>.md` would rewrite the file every time it is merely *read*,
+`projects/<project>/live.md` would rewrite the file every time it is merely *read*,
 manufacturing cross-machine sync conflicts for no benefit. A session is already
 about a work block, so once per session lands near once or twice a day on its own.
 

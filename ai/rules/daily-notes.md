@@ -29,6 +29,26 @@ the rule said to read it, and the first lookup went to the default anyway.
 `daily-notes-sync status` prints the resolved path along with everything else
 about the setup, and changes nothing, if you would rather ask the tool.
 
+## The layout — a project's files in its folder, a day's files in the day's folder
+
+Two questions, two places. "Where does this project stand, and what do we know about it?" is answered in the project's folder. "What happened that day?" is answered in the day's folder. A new kind of file goes in one of the two; it never gets a new folder at the top.
+
+```
+<notes>/
+  projects/<project>/
+    live.md                      the live page: what is open right now
+    lessons.md                   what this project taught: lessons and facts
+    artifacts/<YYYY-MM-DD>/      reports, decks, plans and reviews, a whole version per day
+  daily/<YYYY-MM-DD>/
+    <project>.md                 the day's note: what landed, what was decided, who met
+    transcripts/                 meetings, word for word
+  lessons/
+    general.md                   how to work, whatever the project
+    tools/<tool>.md              what is known about one tool
+```
+
+**How to apply:** before creating a file, ask whether it belongs to a project or to a day. Work tied to no single project uses `general` as its project.
+
 ## Reading the notes (answering "where are we on X?")
 
 These notes exist to be read, not only written. When asked what happened on a
@@ -38,19 +58,19 @@ blockers that no file in the repo records.
 
 Where to look, in order:
 
-1. **`<notes>/current/<project>.md`** — the live "what is open right now" view.
+1. **`<notes>/projects/<project>/live.md`** — the live "what is open right now" view.
    One file, usually the whole answer. Start here.
-2. **The most recent `<notes>/<date>/<project>.md` files** — what actually landed
+2. **The most recent `<notes>/daily/<date>/<project>.md` files** — what actually landed
    and when. Read a few days back, not just today.
-3. **`<notes>/current/` as a listing** — when the project name is uncertain, this
+3. **`<notes>/projects/` as a listing** — when the project name is uncertain, this
    is the list of every project with open work.
-4. **`<notes>/reports/<project>/<YYYY-MM-DD>/`** — the standing multi-file deliverables.
-   List `reports/<project>/` to see what exists; an open item that depends on a
+4. **`<notes>/projects/<project>/artifacts/<YYYY-MM-DD>/`** — the standing multi-file deliverables.
+   List `projects/<project>/artifacts/` to see what exists; an open item that depends on a
    report links to it. Read the **newest** date folder that holds a report — that
    is the current version.
-5. **`<notes>/lessons/`** — what has been learned and still holds:
-   `projects/<project>.md` for the project, `general.md` for how to work on
-   anything, and `tools/<tool>.md` for a tool the work uses. Read the project's
+5. **The lessons files** — what has been learned and still holds:
+   `<notes>/projects/<project>/lessons.md` for the project, `<notes>/lessons/general.md` for
+   how to work on anything, and `<notes>/lessons/tools/<tool>.md` for a tool the work uses. Read the project's
    file and the general one together with the live page.
 
 **Run `daily-notes-sync pull` first.** Another machine may have written since
@@ -65,7 +85,7 @@ answers, and only the first is ever surprising.
 ## Open items — the same fields on every item, a priority and a due date
 
 Every item under `## TODOs`, `## Blockers` and `## In Progress` in
-`current/<project>.md` is a bullet whose first line is only its bold title, followed by
+`projects/<project>/live.md` is a bullet whose first line is only its bold title, followed by
 the same fields in the same order, one per sub-bullet. **No field is ever left out: one
 that does not apply is written `N/A`.** The page is read by people and parsed by tools,
 and a missing line cannot be told from a forgotten one.
@@ -80,7 +100,7 @@ and a missing line cannot be told from a forgotten one.
 | **Detail** | whatever else is needed to act on it, as text or sub-bullets, or `N/A` |
 
 A blocked item carries four more, between **Done when** and **Detail**: **Checked**,
-**Blocked by**, **Cleared** and **Next**. The `current/` section below says what goes
+**Blocked by**, **Cleared** and **Next**. The live page section below says what goes
 in each.
 
 ```markdown
@@ -130,15 +150,15 @@ a session touches a project (reading its notes, writing them, or doing work that
 belongs to it), surface that project's items whose Due is within 7 days or past.
 Nothing else, and not again in that session unless something changes or I ask for it.
 
-**How to apply:** write every field whenever you add an item to `current/`, and when you
+**How to apply:** write every field whenever you add an item to the live page, and when you
 touch any item in one of those lists, re-sort that whole list before saving. When a date
 comes up in conversation ("the migration is the 15th"), put it in the item's Due right
 then.
 
-**Open items live only in `current/` — a dated file never lists them.** These fields
-apply to `current/<project>.md` alone. An older `<date>/<project>.md` may still hold a
+**Open items live only on the live page — a dated file never lists them.** These fields
+apply to `projects/<project>/live.md` alone. An older `daily/<date>/<project>.md` may still hold a
 `## TODOs` section: it is history, it says nothing about what is open now, and it is
-never edited. Reconcile `current/`, never the archive.
+never edited. Reconcile the live page, never the archive.
 
 ## Notes have to open cleanly in a markdown viewer
 
@@ -169,7 +189,7 @@ Both files have a fixed shape. A page that grows its own sections, an introducti
 note beside a heading stops being readable by a person skimming it and by a tool parsing
 it, and it is the first thing to look broken in a viewer.
 
-**The live page, `current/<project>.md`:**
+**The live page, `projects/<project>/live.md`:**
 
 ```markdown
 # recipe-app
@@ -232,9 +252,10 @@ None.
 ## Reference
 
 - **Aisle map:** https://files.example.org/aisle-map
+- **Also called:** `shopping-list` (its name until 2029-11-02), `recipes` (the repository's name)
 ```
 
-**The dated note, `<date>/<project>.md`:**
+**The dated note, `daily/<date>/<project>.md`:**
 
 ```markdown
 # recipe-app - 2030-01-15
@@ -286,7 +307,8 @@ The rules for both:
 
 - **The first line is the title and nothing more:** `# ` and the project's name as it is in the file name, and for a dated note ` - ` and the date. On the live page the next line names the owner, and then the first section. There is no introduction.
 - **Exactly these sections, with exactly these names, in this order, all of them present.** A section with nothing in it says `None.` A part of the north star nobody has written says `Not written yet.`
-- **No other section.** The one exception is `## Reference` on the live page, always last and only when needed, for standing facts that are not open items: a link, a host name, how to run something. What was resolved, settled or handed off is history, and goes in the dated notes or a report. What was learned goes in `lessons/`.
+- **No other section.** The one exception is `## Reference` on the live page, always last and only when needed, for standing facts that are not open items: a link, a host name, how to run something. What was resolved, settled or handed off is history, and goes in the dated notes or a report. What was learned goes in a lessons file.
+- **A project's other names are a line under `## Reference`.** It starts `**Also called:**` and gives each name in backticks with what it is: an old name and the day it was renamed, a repository's name, a ticket prefix. A project that was split says so the same way, on a `**Split:**` line, on every page the split touches. A name is looked up against these lines, so one project is never started twice under two names.
 - **A heading holds its name only.** The time State was written goes alone on the first line under the heading, then a blank line, then the bullets.
 - **The line under the live page's title names the owner:** the one person answerable for the project. It is `**Owner:**` and a name. When parts of the project have different owners, each name is followed by its part. When nobody has said, it is `Not written yet.`
 - **The north star has five parts, each under its own `###` heading, and nothing else:** Motivation (what problem this solves), Vision, Scope, Metrics and Guardrails. Together they say what the project is, so nothing else on the page describes it. When the north star was agreed, and by whom, is a `Decided` entry in that day's dated note.
@@ -294,7 +316,7 @@ The rules for both:
 
 **How to apply:** when you create either file, copy the shape above and fill it in. When you are about to add a heading that is not in it, the content belongs in one of the sections that is, or in a report.
 
-## What was learned — lessons and facts, in `lessons/`
+## What was learned — lessons and facts, in running files
 
 A lesson or a fact is not tied to a day, so it does not go in a dated note. It goes in one running file for the thing it is about, where it is read before the next piece of work and added to when it comes up again. Written into the day's note, the same lesson is written again a month later by someone who never saw the first one, and nothing shows that it was not followed.
 
@@ -304,14 +326,14 @@ A lesson or a fact is not tied to a day, so it does not go in a dated note. It g
 
 **Three places. File an entry by what it is about, never by which project was open when it came up.** Ask these in order and stop at the first that fits:
 
-1. **Would it be of no use if this project ended tomorrow?** It is about the project: its code, its data, its people, its own setup of a tool. It goes in `<notes>/lessons/projects/<project>.md`, with the project's name exactly as in `current/`.
+1. **Would it be of no use if this project ended tomorrow?** It is about the project: its code, its data, its people, its own setup of a tool. It goes in `<notes>/projects/<project>/lessons.md`, in the project's own folder.
 2. **Is it about one tool, and true in any project that uses that tool?** It goes in `<notes>/lessons/tools/<tool>.md`.
 3. **Otherwise it is about how to work,** whatever the project or the tool, and it goes in `<notes>/lessons/general.md`.
 
 | Entry | Kind | File |
 |---|---|---|
-| Match the units before adding amounts | lesson | `lessons/projects/recipe-app.md` |
-| The cupboard list is refreshed on Sundays only | fact | `lessons/projects/recipe-app.md` |
+| Match the units before adding amounts | lesson | `projects/recipe-app/lessons.md` |
+| The cupboard list is refreshed on Sundays only | fact | `projects/recipe-app/lessons.md` |
 | Save a copy before sorting a sheet | lesson | `lessons/tools/spreadsheet.md` |
 | The spreadsheet drops a leading zero when it imports a file | fact | `lessons/tools/spreadsheet.md` |
 | Count a thing before saying how many there are | lesson | `lessons/general.md` |
@@ -359,7 +381,7 @@ A fact:
 
 Both:
 
-- **Read the file before adding to it, and search all of `lessons/` for the same action or the same fact.** One that is already there is added to, never written a second time.
+- **Read the file before adding to it, and search every lessons file, the projects' and those under `lessons/`, for the same action or the same fact.** One that is already there is added to, never written a second time.
 - **A new entry goes at the top of its section.**
 - **A lesson leaves when something enforces it,** and that day's dated note says what does. A list that only grows stops being read.
 - **When they are read:** the project's file and `general.md` the first time a session touches the project, together with the live page; a tool's file the first time a session uses that tool. A file that does not exist yet means nothing has been written for it.
@@ -382,8 +404,8 @@ Both:
 
 | What you have | Where it goes |
 |---|---|
-| Something to do differently next time | `lessons/`, under Lessons |
-| How a tool, a system or the project behaves, found by reading it or the hard way | `lessons/`, under Facts |
+| Something to do differently next time | a lessons file, under Lessons |
+| How a tool, a system or the project behaves, found by reading it or the hard way | a lessons file, under Facts |
 | Where something is, or the command that runs it: a link, a host name | the live page, `## Reference` |
 | Something that was true on one day: an outage that ended, a message that bounced | the dated note, a `Note` |
 | A choice that was made | the dated note, a `Decided` entry |
@@ -400,13 +422,13 @@ After finishing a **substantial task** — a feature/fix that lands, a non-trivi
 
 **Log it the moment it lands — same response, no batching.** The instant a piece of substantial work completes (the fix works, the image/commit/MR is pushed, the root cause is nailed, the call is made), write the daily-note entry *in that same turn*, before moving on to the next thing or ending the response. Do NOT save it for "later" or "at the end" — deferring is exactly when it silently drops, because in a long multi-turn task the live work always wins and the log never happens. If one effort lands in pieces across several turns, log each piece as it lands.
 
-**End-of-turn self-check (whenever work landed this turn):** before finishing the response, ask: *did substantial work complete this turn, and is it already in today's `<date>/<project>.md` Accomplishments (with `current/` reconciled)?* If not, add it now — don't end the turn until it's recorded. If the user ever has to ask "did you log that?", that's a miss this check exists to prevent.
+**End-of-turn self-check (whenever work landed this turn):** before finishing the response, ask: *did substantial work complete this turn, and is it already in today's `daily/<date>/<project>.md` Accomplishments (with the live page reconciled)?* If not, add it now — don't end the turn until it's recorded. If the user ever has to ask "did you log that?", that's a miss this check exists to prevent.
 
-**Layout:** `<notes>/<YYYY-MM-DD>/<project>.md` (not under `~/Documents` — that folder is macOS TCC-protected, which blocks agents/tools that lack a per-app grant, silently so in non-interactive runs) — `<YYYY-MM-DD>` is today's local date (compute it, e.g. `date +%F`); `<project>` is the project being worked on (git repo / working-dir name, e.g. `recipe-app`). One file per project per day. For work **not tied to a single project** — general tooling, automation, workflow/settings changes, the notes system itself — use `general` as the `<project>` (i.e. `<notes>/<YYYY-MM-DD>/general.md`). That kind of meta-work is an accomplishment in its own right and gets recorded there, not crammed into a project's file.
+**Layout:** `<notes>/daily/<YYYY-MM-DD>/<project>.md` (not under `~/Documents` — that folder is macOS TCC-protected, which blocks agents/tools that lack a per-app grant, silently so in non-interactive runs) — `<YYYY-MM-DD>` is today's local date (compute it, e.g. `date +%F`); `<project>` is the project being worked on (git repo / working-dir name, e.g. `recipe-app`). One file per project per day. For work **not tied to a single project** — general tooling, automation, workflow/settings changes, the notes system itself — use `general` as the `<project>` (i.e. `<notes>/<YYYY-MM-DD>/general.md`). That kind of meta-work is an accomplishment in its own right and gets recorded there, not crammed into a project's file.
 
 **Reports:** a large multi-file deliverable is not a daily note. It lives at
-`<notes>/reports/<project>/<YYYY-MM-DD>/` — `<project>` exactly as in
-`current/<project>.md`, and the date the version was written. Reports are **not**
+`<notes>/projects/<project>/artifacts/<YYYY-MM-DD>/` — `<project>` is the name of
+the project's folder, and the date is the day the version was written. Reports are **not**
 transcripts; `transcripts/` stays meeting-only.
 
 Grouped by project so a project's reports sit together, and by date so each version
@@ -432,7 +454,7 @@ the same document because there was nowhere else for the next version to go.
 - **There is no index of reports, and no standing pointer to the newest one.** The
   folders already say project, date and file; a report says what it is in its opening
   lines; and the dated note records that it landed, with its path. An open item in
-  `current/<project>.md` that depends on a report links to it like any other link. An
+  `projects/<project>/live.md` that depends on a report links to it like any other link. An
   index kept by hand repeats the dated notes and drifts from them.
 
 **Reports that end in decisions or fixes use the checklist format.** A digest of
@@ -502,14 +524,14 @@ and wide tables with a cramped last column are how these became unreadable.
 
 **Pick the right project (every update):** before writing any of these files, decide which project the work actually belongs to — do NOT assume it's the session's origin project. A session that started on one project (e.g. recipe-app) may turn to a different project, or touch several at once. File under the matching `<project>.md` (or `general.md`); if the work spans a group of projects, update each one's files. That is *which* project; step 2 of the procedure below is what it is *called*, and both have to be right.
 
-**`current/` live rollup:** `<notes>/current/<project>.md` is the single "what's open right now" view for each project. It holds no Accomplishments (those are the dated history), and these sections, in this order:
+**The live page:** `<notes>/projects/<project>/live.md` is the single "what's open right now" view for each project. It holds no Accomplishments (those are the dated history), and these sections, in this order:
 - `## North Star` — the problem the project solves and the end state every TODO works toward. Agreed with the user at the start of each `plan-iteration` and changed nowhere else.
 - `## State` — what is true of the project right now, for someone who has thirty seconds. The date, time and time zone it was written, alone on the first line, then exactly these six bullets, in this order, each one line of at most two sentences:
   - **Where it stands:** the project in a sentence or two.
   - **Working:** what someone can rely on today.
   - **Not working:** what is broken or degraded today, or `Nothing known.`
   - **Numbers:** the north star's metrics as last read, each with the day it was read, or `Not measured yet.`
-  - **Plan:** what the project is driving at right now, in one sentence: the current goal or phase, such as "get the list right before adding anything new". When a written plan is active, its place follows in brackets: `(written plan: <YYYY-MM-DD>/<project>.md, Plans, HH:MM)`.
+  - **Plan:** what the project is driving at right now, in one sentence: the current goal or phase, such as "get the list right before adding anything new". When a written plan is active, its place follows in brackets: `(written plan: daily/<YYYY-MM-DD>/<project>.md, Plans, HH:MM)`.
   - **Next:** the next one to three things to pick up, in order, each named by what it is. Never a pointer such as "the first In Progress item": a reader should not have to scroll to learn what comes next.
 
   What keeps it short:
@@ -541,18 +563,18 @@ and wide tables with a cramped last column are how these became unreadable.
   - **Blocked means waiting on someone or something outside your control.** A decision only you can make is a TODO, not a blocker.
   - **Checked** says when the facts that go stale (who has voted and whether a vote is stale, a ticket's status) were last read from the live system. An old Checked on a fast-moving fact makes the entry suspect.
   - The entry stays until the item lands or is dropped; then it leaves, and the dated Accomplishment that records the outcome keeps the link. Every item waiting on a review, request or ticket carries its **full URL**; an entry with no live link is either not a blocker or is missing its link.
-- `## In Progress` and `## TODOs` — one entry per item, with the six fields every open item carries: **Priority**, **Due**, **Since**, **Link**, **Done when** and **Detail**. An entry carries what is needed to act on it, under **Detail**, and is not cut down by hand; the hygiene pass moves accumulated history into the dated notes and leaves a pointer. An In Progress item that something will be built for carries its **shape** as sub-bullets of **Detail** — purpose, what gets built, what it reuses, what is not built, the decisions, and how we will know it is done — so working on it together and an unattended run build the same thing. When a written plan is active, State's **Plan** bullet names it in brackets: `(written plan: <YYYY-MM-DD>/<project>.md, Plans, HH:MM)`.
+- `## In Progress` and `## TODOs` — one entry per item, with the six fields every open item carries: **Priority**, **Due**, **Since**, **Link**, **Done when** and **Detail**. An entry carries what is needed to act on it, under **Detail**, and is not cut down by hand; the hygiene pass moves accumulated history into the dated notes and leaves a pointer. An In Progress item that something will be built for carries its **shape** as sub-bullets of **Detail** — purpose, what gets built, what it reuses, what is not built, the decisions, and how we will know it is done — so working on it together and an unattended run build the same thing. When a written plan is active, State's **Plan** bullet names it in brackets: `(written plan: daily/<YYYY-MM-DD>/<project>.md, Plans, HH:MM)`.
 
-**One home per item.** Every open item lives in exactly one of `## In Progress`, `## Blockers` or `## TODOs`, and moves between them as its state changes: not started is a TODO; being worked on is In Progress; waiting on something outside your control is a Blocker, and it returns to In Progress when the last blocker clears. Moving an item is cutting and pasting its entry, which keeps its link and its pointer to history; an item that becomes blocked gains the four blocker fields, and loses them when the last blocker clears. An item that is finished or dropped leaves `current/` altogether and is recorded in the dated file for the day it finished, as an Accomplishment (or, for a drop, a note of the decision); `current/` never keeps a completed item, ticked off or not.
+**One home per item.** Every open item lives in exactly one of `## In Progress`, `## Blockers` or `## TODOs`, and moves between them as its state changes: not started is a TODO; being worked on is In Progress; waiting on something outside your control is a Blocker, and it returns to In Progress when the last blocker clears. Moving an item is cutting and pasting its entry, which keeps its link and its pointer to history; an item that becomes blocked gains the four blocker fields, and loses them when the last blocker clears. An item that is finished or dropped leaves the live page altogether and is recorded in the dated file for the day it finished, as an Accomplishment (or, for a drop, a note of the decision); the live page never keeps a completed item, ticked off or not.
 
-**Capturing TODOs (any session, any project — this is global):** Whenever you raise, change, or finish a TODO in conversation — *not only* when a big task completes — immediately reflect it in that project's `current/<project>.md`, filed under the right project. Today's dated file gets no copy: a TODO written there is never read again and does not say what became of the item, and the live entry's **Since** line already carries the day it was raised. This whole notes system is global across all sessions and projects: a TODO about a different project (even one raised mid-session here) is captured under *that* project, not the session's origin project.
+**Capturing TODOs (any session, any project — this is global):** Whenever you raise, change, or finish a TODO in conversation — *not only* when a big task completes — immediately reflect it in that project's `projects/<project>/live.md`, filed under the right project. Today's dated file gets no copy: a TODO written there is never read again and does not say what became of the item, and the live entry's **Since** line already carries the day it was raised. This whole notes system is global across all sessions and projects: a TODO about a different project (even one raised mid-session here) is captured under *that* project, not the session's origin project.
 
 **Procedure, every time:**
 1. **Run `daily-notes-sync pull`.** These notes are shared between machines, so the file on this one can be stale before you open it. It commits nothing, so it is safe at any point. If it names a file you are about to write, re-read that file and reconcile — do not overwrite it with what you had in mind before you knew.
-2. **Resolve the project name against the names already in use — never invent one without looking.** List `<notes>/current/` and the recent dated folders first, and check `<notes>/PROJECT-RENAMES.md`: a name listed there as **old** is never used again, even when a working directory, ticket or earlier transcript still carries it — file the work under its new name. If the work belongs to a project already logged, use *that* name exactly, even when another spelling reads better. Only create a new `<project>.md` when nothing there is this project.
-3. Ensure today's date folder exists (create it if missing). Open the project file if it exists; otherwise create it with the headings below.
+2. **Resolve the project name against the names already in use — never invent one without looking.** List `<notes>/projects/` and the recent folders under `daily/` first, and search the live pages for the name: `grep -l -i '<name>' <notes>/projects/*/live.md`. A page that lists it on its **Also called** line, under `## Reference`, is that project: the name is an old or other name for it and is never used for a new folder, even when a working directory, ticket or earlier transcript still carries it — file the work under the project's own name. If the work belongs to a project already logged, use *that* name exactly, even when another spelling reads better. Only create a new project folder when nothing there is this project.
+3. Ensure today's folder under `daily/` exists (create it if missing). Open the project file if it exists; otherwise create it with the headings below.
 4. **Read the whole file first** to get the full picture before writing.
-5. **Reconcile to keep it accurate:** move any item whose state changed into the right section — a TODO we've started → In Progress; an item that is now waiting on something outside our control → Blockers, with every blocker listed; a blocked item whose last blocker cleared → In Progress; a TODO, In-Progress or Blocked item we've finished → leaves `current/` and goes into Accomplishments.
+5. **Reconcile to keep it accurate:** move any item whose state changed into the right section — a TODO we've started → In Progress; an item that is now waiting on something outside our control → Blockers, with every blocker listed; a blocked item whose last blocker cleared → In Progress; a TODO, In-Progress or Blocked item we've finished → leaves the live page and goes into Accomplishments.
 6. Add or update the new work in the right section (update an existing entry in place, don't duplicate), then save.
 7. **Run `daily-notes-sync`.** It pulls, commits and pushes. A note that never leaves this machine is not a note the other machines have.
 
@@ -561,8 +583,8 @@ and wide tables with a cramped last column are how these became unreadable.
 **Why step 2 comes before everything else:** one project logged under two names (`dotfiles` and `dotfiles-ai`, `recipe-app` and `recipe_app`) splits its history in two, and neither half ever says so. The reconcile in step 5 then reconciles the *other* file — the new name's file has no open TODOs to contradict, so it reads as a clean project while the real one silently stops being updated. It is the one mistake here that looks more correct the longer it goes on.
 
 **Sections (use these exact headings):** all of them, in this order; one with nothing in it says `None.`
-- `## State` (first) — that day's copy of the `current/` State paragraph, replaced through the day as it changes, so the last version is the day's closing state. Lets any two days be compared.
-- `## Plans` — when a plan was written that day, one `### HH:MM — <together | unattended | together, then unattended> — active` entry per plan, written by `plan-iteration`. A plan names the In Progress items it covers, in order, and adds only what belongs to the plan: the window, the stretch items, and for an unattended stretch the approved writes over the network, what each item stops before, the limits, where alerts go, and how results leave the machine. It never restates an item's shape — that lives in `current/`. When the plan is finished or replaced, its status changes to `complete` or `replaced by HH:MM`. That status line is the one thing a past day's file may have changed, so a plan that ran past midnight is closed where it was written.
+- `## State` (first) — that day's copy of the live page's State, replaced through the day as it changes, so the last version is the day's closing state. Lets any two days be compared.
+- `## Plans` — when a plan was written that day, one `### HH:MM — <together | unattended | together, then unattended> — active` entry per plan, written by `plan-iteration`. A plan names the In Progress items it covers, in order, and adds only what belongs to the plan: the window, the stretch items, and for an unattended stretch the approved writes over the network, what each item stops before, the limits, where alerts go, and how results leave the machine. It never restates an item's shape — that lives on the live page. When the plan is finished or replaced, its status changes to `complete` or `replaced by HH:MM`. That status line is the one thing a past day's file may have changed, so a plan that ran past midnight is closed where it was written.
 - `## Accomplishments` — one entry for each thing that landed that day, was found out, or was done to a live system. The first line is only its bold title, which says what landed and holds no time, link or number. Under it, the same seven fields in the same order, `N/A` for one that does not apply. A correction of something written earlier is a `Corrected` entry under Notes, and something that only happened or was said is a `Note` or a `Quote`; neither is an accomplishment.
   - **When:** the time of day it landed.
   - **What:** what is true now that was not before, in a sentence or two; for a finding, what was found. If someone asked for it or approved it, say who.
@@ -572,24 +594,24 @@ and wide tables with a cramped last column are how these became unreadable.
   - **Checked:** how we know it works or is true: the test, the run, the reading.
   - **Not done:** what a reader might take as covered and is not.
 - `## In Progress` — the day's record of work that has not landed yet: what was tried, what was found, what it is waiting on. Plain bullets with none of an open item's fields; may be longer. It is that day's story, not the list of what is open.
-- `## Notes` — anything about the day worth keeping that is not one of the above. Every entry is a bullet whose first line is only its kind and its title, in bold, with its fields under it. There are four kinds and no other, so one search lists every entry of a kind: `grep -h -A5 -e '^- \*\*Decided: ' <notes>/*/<project>.md` lists every decision. Notes from before this format open a decision with `**Decided (`.
+- `## Notes` — anything about the day worth keeping that is not one of the above. Every entry is a bullet whose first line is only its kind and its title, in bold, with its fields under it. There are four kinds and no other, so one search lists every entry of a kind: `grep -h -A5 -e '^- \*\*Decided: ' <notes>/daily/*/<project>.md` lists every decision. Notes from before this format open a decision with `**Decided (`.
   - `- **Decided: <the decision>**` — a choice that was made. Fields: **When**, **Who** (who decided), **Why**, and **Replaces** (the earlier decision this one overturns, with its day, or `N/A`). A decision goes here even when the day's Accomplishments mention the work, because an accomplishment is about what landed, not about what was chosen along the way.
   - `- **Corrected: <what is true>**` — something written or said earlier that was wrong. Fields: **When**, **What was said** (the words, and where they are), **What is true**, and **How we know**. When the wrong text is in an older file it stays as it is, and this entry is the record.
   - `- **Quote: <who, on what>**` — someone's exact words, kept because the wording matters. Fields: **When**, **Who**, **Where** (the chat, the meeting, the message), and **Words** (the words unchanged, as a block quote).
   - `- **Note: <what it is about>**` — anything else: a finding about that day, why something was hard, a thought to come back to. One field, **When**, then free text under it, as long as it needs to be.
 
-  What was learned does not go here. A lesson or a fact goes in `lessons/`; the section on what was learned says which file.
-- `## Meetings` (**always the last section in the page**) — one recap for each meeting that day, under a `### ` heading that holds the meeting's name and nothing else. Under it, the same eight fields in the same order, `N/A` for one that does not apply. **Dated files only — the `current/` rollup has no Meetings section.**
+  What was learned does not go here. A lesson or a fact goes in a lessons file; the section on what was learned says which one.
+- `## Meetings` (**always the last section in the page**) — one recap for each meeting that day, under a `### ` heading that holds the meeting's name and nothing else. Under it, the same eight fields in the same order, `N/A` for one that does not apply. **Dated files only — the live page has no Meetings section.**
   - **When:** the time it started and how long it ran.
   - **Who:** who was there.
   - **Transcript:** the path of the saved transcript, or why there is none.
   - **Summary:** what the meeting settled, in two or three sentences.
   - **Decided:** the title of each decision, one per line. The decision itself is a `Decided` entry under Notes with the same title, so one search still finds every decision.
-  - **Actions:** who does what, one per line. Each is also an open item in `current/`.
+  - **Actions:** who does what, one per line. Each is also an open item on the live page.
   - **Discussed:** one line for each topic: what was said.
   - **Shared:** the links, files and commands passed around in the meeting or its chat.
 
-**A dated file has no `## TODOs` and no `## Blockers`.** What is open lives in `current/` and nowhere else; the dated file says what happened that day. An action item from a meeting is written into `current/`, and the recap names it.
+**A dated file has no `## TODOs` and no `## Blockers`.** What is open lives on the live page and nowhere else; the dated file says what happened that day. An action item from a meeting is written onto the live page, and the recap names it.
 
 **The When line is the time of day with its zone, such as `14:10 CET`.** The date is the file's. Work that took a stretch is `09:10 to 11:40 CET`, and a time nobody knows is `N/A`. Read the clock for it; never work it out from how long something felt.
 
@@ -623,7 +645,7 @@ and wide tables with a cramped last column are how these became unreadable.
 
 - **When:** 10:00 CET, 30 minutes
 - **Who:** Sam, Priya
-- **Transcript:** `2030-01-15/transcripts/weekly-planning.md`
+- **Transcript:** `daily/2030-01-15/transcripts/weekly-planning.md`
 - **Summary:** agreed to sort the shopping list by aisle, starting with one shop. Priya will send that shop's map.
 - **Decided:**
   - Sort the list by aisle, one shop first

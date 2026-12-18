@@ -3,7 +3,7 @@ name: autorun-start
 description: >-
   Session startup for an autorun (unattended-agent) box. Invoke at the start of
   every autorun session: reloads the core constraints, orients the agent, pulls
-  the notes, reads every active project's current/ rollup, checks MCP and tool
+  the notes, reads every active project's live page, checks MCP and tool
   connectivity, and presents a status summary before waiting for a task. Before
   committing to a long run, runs a readiness check and holds for "go". Fires on:
   /autorun-start, start the session, are we in autorun mode, how are things looking,
@@ -64,7 +64,7 @@ Do this in order before anything else:
 2. Run `daily-notes-sync pull`. Report what came in (files changed, already
    current, or any conflict).
 3. Get today's date: `date +%F`.
-4. Read every file under `current/` in the notes directory. Get the full picture
+4. Read every `live.md` under `projects/` in the notes directory. Get the full picture
    of what is in flight across all active projects before writing anything.
 5. Present a status block:
    - Today's date and machine role
@@ -131,13 +131,13 @@ day's notes folder and have to be reorganized afterwards.
 
 When it happens:
 
-- **File it as a report, not as daily notes**, in `<notes>/reports/<project>/<YYYY-MM-DD>/`
+- **File it as a report, not as daily notes**, in `<notes>/projects/<project>/artifacts/<YYYY-MM-DD>/`
   with today's date. Everything from the effort goes in that folder — index, parts,
   prototypes, data — named for the report. Updating an existing report means copying
   its files from the newest date folder that holds them into today's and editing the copies.
 - **Write the index first**, before the parts pile up. An unindexed pile of documents
   is the characteristic failure of a productive unattended run.
-- **Point at it from `current/<project>.md` in the same turn.** A report nobody is told
+- **Point at it from `projects/<project>/live.md` in the same turn.** A report nobody is told
   about may as well not have synced.
 - **Keep the dated note short** — what landed, and a pointer. The detail is in the report.
 - **Mark plainly what is unverified.** An unattended box cannot reach authenticated

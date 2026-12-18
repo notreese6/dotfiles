@@ -170,7 +170,7 @@ A backup is made either way. With no existing file there is nothing to ask, and 
 
 A folder of dated work notes that your agent keeps for you and that syncs across machines through a private git repo.
 
-- **Layout:** `<notes>/<YYYY-MM-DD>/<project>.md` for each day's record, and `<notes>/current/<project>.md` for what is open right now. Each day's file has Accomplishments, In Progress, TODOs and Meetings.
+- **Layout:** `<notes>/daily/<YYYY-MM-DD>/<project>.md` for each day's record, and `<notes>/projects/<project>/live.md` for what is open right now. Each day's file has Accomplishments, In Progress, TODOs and Meetings.
 - **What the agent does:** logs finished work as it lands, keeps TODOs sorted by priority marker (`[!]` urgent, `[>]` next, `[ ]` open, `[~]` later), and pulls before it writes so two machines cannot silently diverge.
 - **The remote must be private.** These are work notes.
 

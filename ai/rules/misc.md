@@ -510,7 +510,7 @@ checklist, a set of rules — **read what is already there before writing.** The
 **Never rewrite history to do it.** A dated or archived record says what was
 true when it was written; leave it exactly as it is, even when later events
 proved it wrong. Reconcile the *live* view instead — for notes that means
-`current/<project>.md` and today's dated file are fair game and every earlier
+`projects/<project>/live.md` and today's dated file are fair game and every earlier
 dated file is not. Anything already committed, sent, or filed is history too.
 
 **Why:** a list that only ever grows stops being read, which defeats the point of
@@ -653,7 +653,7 @@ Pick the destination by what the file is for:
 
 - **Temporary / working files** (intermediate output, throwaway scripts, scratch data, downloaded logs) → the session scratchpad directory. Never `~`, never `/tmp` unless I ask.
 - **Deliverables and anything I might open, keep, or share** (generated HTML/PDF, diagrams, exported tables, one-off documents) → **`~/Documents/`**, unless I named a path.
-- **A written report is the exception — it goes in the notes repo**, at `<notes>/reports/<project>/<YYYY-MM-DD>/`, per the daily-notes rules. A report has to reach my other machines and `~/Documents/` syncs nowhere. On an unattended box `~` is read-only, so `~/Documents/` there is not merely wrong, it fails.
+- **A written report is the exception — it goes in the notes repo**, at `<notes>/projects/<project>/artifacts/<YYYY-MM-DD>/`, per the daily-notes rules. A report has to reach my other machines and `~/Documents/` syncs nowhere. On an unattended box `~` is read-only, so `~/Documents/` there is not merely wrong, it fails.
 - **Bulk artifacts I might want later but will not read as documents** (database dumps, backups
   taken before a risky change, large downloaded archives) → **`~/Downloads/`**. These are neither
   disposable nor documents: a backup that disappears with the scratchpad is not a backup, and it

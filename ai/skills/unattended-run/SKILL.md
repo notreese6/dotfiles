@@ -34,7 +34,7 @@ decides what happens.
 
 The plan is the active entry under `## Plans` in the dated file that State's
 **Plan** bullet names in brackets, together with the In Progress items it lists in
-`current/<project>.md`, which carry each item's shape.
+`projects/<project>/live.md`, which carry each item's shape.
 
 **Re-read the plan and its items:**
 
@@ -75,7 +75,7 @@ doing it now.
    agreed before the last run ended, run `plan-iteration` first. If it was a
    plan for working together, ask for the run-only parts it lacks (approved
    network writes, stops before, limits, alerts) and add them to the entry.
-2. **Read the plan, the north star and `current/<project>.md`.**
+2. **Read the plan, the north star and `projects/<project>/live.md`.**
    **Reviews come before new work.** List everything from earlier runs that still
    waits on the user (decisions, drafts to send, branches to review). A plan that
    builds on an unreviewed item, or that adds items while that pile is large, is sent
@@ -193,7 +193,7 @@ is how results reach the user.
      otherwise.
 6. **Out-of-scope findings are recorded, not fixed.** Anything noticed outside
    the item becomes a TODO or a note in the report.
-7. **Log it** in today's dated note and in `current/` as soon as it lands, and
+7. **Log it** in today's dated note and on the live page as soon as it lands, and
    update the run report. Copy any evidence from systems that expire their
    logs into the report folder.
 8. **Time-box it.** Every command that can hang gets a timeout. If an item has
@@ -217,12 +217,12 @@ for the user.
 
 ## The run report
 
-Write `<notes>/reports/<project>/<date>/unattended-run-report-<title>.md`, where `<title>`
+Write `<notes>/projects/<project>/artifacts/<date>/unattended-run-report-<title>.md`, where `<title>`
 is two to four lowercase words, joined by hyphens, that say what the run was about
 (`nightly-drop-and-alerts`), not when it ran: no weekday, no "weekend", no time. The plan's
 date and time go in the report's header. Every file that backs the report up (item
 reports, diffs, comparison tables, saved logs, drafts) goes in one folder beside it,
-`<notes>/reports/<project>/<date>/unattended-run-<title>-evidence/`, so the report folder
+`<notes>/projects/<project>/artifacts/<date>/unattended-run-<title>-evidence/`, so the report folder
 holds one report and one folder, and the report cites each file by its path inside that
 folder. Start the report when the first item starts, and update it after
 each item, so that a run that dies still leaves a report. Write its index
@@ -258,16 +258,16 @@ in one sitting, so keep it short.
 **End with a realign**, so the next plan starts from notes that match reality:
 
 1. Run the light `daily-notes-hygiene` pass over the items this run touched.
-2. Make sure every item's state in `current/` matches the report, and that the
+2. Make sure every item's state on the live page matches the report, and that the
    TODOs the run uncovered are added. For everything the run left
    blocked, add or update its Blockers entry with its link and every blocker; a
    decision only the user can make is a TODO. Write anything the run learned
-   the hard way into `lessons/`, in the file the daily-notes rules name for it,
+   the hard way into a lessons file, the one the daily-notes rules name for it,
    after reading that file.
-3. Rewrite `## State` in `current/` from live data, stamped with the date and
+3. Rewrite `## State` on the live page from live data, stamped with the date and
    time, and copy it into today's dated file.
 4. Mark the plan entry `complete`, take the written plan's place out of State's **Plan** bullet, point
-   `current/` at the report, and run `daily-notes-sync`.
+   the live page at the report, and run `daily-notes-sync`.
 
 The review that follows feeds the next `plan-iteration`, whose first step
 brings this report's outcomes back into the notes.

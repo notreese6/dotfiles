@@ -6,19 +6,19 @@ description: >-
   fields, In Progress items nobody has touched, links to reports that are out of
   date, and TODOs measured against the north star. Proposes every change with
   its evidence, applies only what the user approves, and never touches dated
-  history. Fires on: notes hygiene, clean up the notes, current/ is stale, tidy
+  history. Fires on: notes hygiene, clean up the notes, the live page is stale, tidy
   the TODOs, are the TODOs up to date, groom the backlog. Its light pass runs inside
   plan-iteration's realign step and at the end of every unattended run.
 ---
 
 # Daily notes hygiene
 
-`current/<project>.md` is only useful while it is true. Left alone, it only
+`projects/<project>/live.md` is only useful while it is true. Left alone, it only
 grows: finished work stays in it, the same TODO appears twice in different
 words, and the two items that matter get lost under a dozen that don't. This
 pass makes it true again.
 
-It works only on `current/` and `lessons/` (and today's dated file, when an item
+It works only on the live page and the lessons files (and today's dated file, when an item
 finishes today). **Dated files are history and are never edited.**
 
 ## Procedure
@@ -26,9 +26,9 @@ finishes today). **Dated files are history and are never edited.**
 ### 0. Load
 
 1. Run `daily-notes-sync pull`.
-2. Resolve the project name against `current/` and `PROJECT-RENAMES.md`.
-3. Read all of `current/<project>.md`, including its `## North Star`, and the
-   project's file in `lessons/` with `lessons/general.md`. Then read
+2. Resolve the project name against `projects/` and the **Also called** lines on the live pages.
+3. Read all of `projects/<project>/live.md`, including its `## North Star`, and the
+   project's `lessons.md` with `lessons/general.md`. Then read
    the dated notes since the last hygiene pass (or the last two weeks), the
    newest report folder, and the repository's recent history (`git log`, and
    merged changes).
@@ -47,16 +47,16 @@ finishes today). **Dated files are history and are never edited.**
 | **Incomplete blockers** | a Blockers entry that lists fewer blockers than the item's own description, the asks made for it or its dependencies show | the missing blocker and where it is written |
 | **Decision in Blockers** | an entry that waits only on the user's own decision | move it to TODOs |
 | **Stale check** | a Blockers entry whose Checked line is old for a fact that moves (votes, a ticket's status) | re-read the live system and update it |
-| **Wrong section** | an item in the section its state does not match: worked on but in TODOs, blocked but in In Progress, or finished but still listed, including ticked off | the evidence; a finished item leaves `current/` for the dated Accomplishments |
+| **Wrong section** | an item in the section its state does not match: worked on but in TODOs, blocked but in In Progress, or finished but still listed, including ticked off | the evidence; a finished item leaves the live page for the dated Accomplishments |
 | **Missing or bare link** | a blocker with no URL, or an entry that names a review, merge request, bug or ticket by bare ID | the full URL to put in |
 | **Stale State** | a `## State` older than the last run or plan, or one that contradicts live data | the live value |
 | **State out of shape** | anything but the six bullets; a **Next** that points somewhere instead of naming what is next; a **Plan** that does not say what the project is driving at; a bullet longer than two sentences; a sentence in the past tense; a number, path or date a reader would have to look up; "rewritten" anywhere in it; more than about 120 words | where each sentence belongs: an item, the dated note, or Reference |
-| **History in current/** | an entry carrying its own long history instead of a pointer | the dated note or report to point at |
+| **History on the live page** | an entry carrying its own long history instead of a pointer | the dated note or report to point at |
 | **Plans** | a plan still `active` whose items are all done, or older than the last run; a State **Plan** bullet that names a written plan that is not active; an In Progress item with no "done when"; a plan restating a shape instead of naming the item | the plan entry and the items |
 | **Pointers** | a link to a report that is not the newest date folder holding that report; a dead link or path | the newer path |
 | **Serves nothing** | a TODO that no part of the north star explains | the item; ask whether to drop it, or which part of the north star it serves |
 | **Nothing serves it** | a part of the north star with no TODO working toward it | that part; propose the TODO |
-| **Lesson written twice** | two lessons with the same action, in one file of `lessons/` or in two | both; merge them into one and keep every dated line |
+| **Lesson written twice** | two lessons with the same action, in one lessons file or in two | both; merge them into one and keep every dated line |
 | **Missed lesson** | a lesson with a line under **Missed** | the lesson; propose the rule, hook, check or fix that would enforce it |
 | **Enforced lesson** | a lesson that a rule, a check or the code now enforces | what enforces it; remove the lesson and say where it went in today's note |
 | **Wrong lessons file** | an entry under a project that holds in any project, or one in `general.md` that is about one tool | the file it belongs in |
@@ -100,7 +100,7 @@ or what has moved since the last plan.
 - Drop Blockers entries whose item has merged or closed, and re-read the
   Checked facts on the ones this run touched. Fill in missing links.
 - Fix fields and pointers.
-- Point `current/` at the newest plan or run report.
+- Point the live page at the newest plan or run report.
 
 Changes the evidence proves need no approval. Anything that needs judgement
 goes to the user: duplicates where the two items disagree, drops, and items
@@ -108,4 +108,4 @@ that serve no part of the north star. In a run, nobody is there to ask, so
 those wait for the next plan.
 
 Do a full pass when the light pass keeps finding the same kind of problem,
-when `current/` has more than about 30 open items, or when the user asks.
+when the live page has more than about 30 open items, or when the user asks.

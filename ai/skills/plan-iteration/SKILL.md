@@ -54,7 +54,7 @@ unattended run is started separately with `unattended-run`, which confirms the
 plan's scope with the user before it begins.
 
 **Where things live.** The work itself is the In Progress list in
-`current/<project>.md`; each item there carries its shape. The plan is an entry
+`projects/<project>/live.md`; each item there carries its shape. The plan is an entry
 under `## Plans` in today's dated file: which In Progress items, in what order,
 how they will be worked, and the approvals. Nothing is written twice.
 
@@ -77,16 +77,16 @@ cautious first run that does two small things wastes a whole run.
 
 ## 1. Realign
 
-Run `daily-notes-sync pull`, then read all of `<notes>/current/<project>.md`.
+Run `daily-notes-sync pull`, then read all of `<notes>/projects/<project>/live.md`.
 
 ### a. Bring in the last run
 
-Read the newest run report under `<notes>/reports/<project>/`, if one exists.
+Read the newest run report under `<notes>/projects/<project>/artifacts/`, if one exists.
 Then check what has happened to each item since: merged, rejected, still
 waiting on the user, parked. Use version control and the review
 system, not the report alone. Then:
 
-- Record each outcome in `current/` and in today's dated note. Finished items
+- Record each outcome on the live page and in today's dated note. Finished items
   become Accomplishments. Rejected items get the reason, then are dropped or
   become new TODOs.
 - Record each decision the user made in review under today's `## Notes`,
@@ -95,7 +95,7 @@ system, not the report alone. Then:
 - Questions from the report that are still open come first in the planning
   questions.
 
-Then refresh the two live sections of `current/`:
+Then refresh the two live sections of the live page:
 
 - **Blockers.** Read each entry's link and every blocker listed against the
   system it points at (review, merge request, bug, ticket), and update its
@@ -108,21 +108,21 @@ Then refresh the two live sections of `current/`:
   report. Stamp it with the date and time, and copy it into today's dated file
   under `## State`.
 
-### b. Clean up current/
+### b. Clean up the live page
 
 Run the light pass of `daily-notes-hygiene`, which checks for work already
 done, duplicates, stale In Progress items, wrong fields and out-of-date
 pointers. Apply changes the evidence proves. Put the rest to the user in the
 planning questions.
 
-When `current/` has more than about 30 open items, or the light pass finds
+When the live page has more than about 30 open items, or the light pass finds
 more than a handful of problems, recommend a full `daily-notes-hygiene` pass
 before planning. A plan chosen from a list nobody trusts is a plan built on
 guesses.
 
 ### c. Agree the north star
 
-Read the `## North Star` at the top of `current/<project>.md` (see "The north
+Read the `## North Star` at the top of `projects/<project>/live.md` (see "The north
 star" below).
 
 - **One exists:** check what has been said since it was agreed (meetings,
@@ -140,7 +140,7 @@ star" below).
   disagree or have said nothing, keep that out of the north star and raise it
   as a TODO. Show the draft and write it only once the user approves.
 
-Write any change to `current/`. Note it in today's dated note with the
+Write any change to the live page. Note it in today's dated note with the
 reason, so the history of the goal can be traced.
 
 Then compare the TODOs with the north star. A TODO no part of the north star
@@ -221,7 +221,7 @@ that, the run spends it on `adversarial-review` of the riskiest finished items.
 
 For each item, write:
 
-- **Item**: the TODO, in its words from `current/`.
+- **Item**: the TODO, in its words from the live page.
 - **Done when**: something checkable. "Tests pass and the new check fails on the
   broken input", not "improve X".
 - **Produces**: a local branch, a report, or a measurement,
@@ -303,7 +303,7 @@ or the item stops at a gate.
 
 ## 4. Record it
 
-1. **In `current/<project>.md`:** move the approved items into In Progress,
+1. **In `projects/<project>/live.md`:** move the approved items into In Progress,
    in order, each with its "done when" and, if something will be built, its
    shape under its Detail. Put the stretch items at the top of TODOs, `High`, with
    "stretch" at the start of their Detail. Add the written plan's place, in brackets, to State's **Plan** bullet.
@@ -332,7 +332,7 @@ those places. `unattended-run` reads them and nothing else.
 
 The north star is where the project is going when it is finished, written so
 anyone can tell whether a piece of work moves toward it. It sits at the top of
-`current/<project>.md` under `## North Star`. It has five parts and nothing else, each
+`projects/<project>/live.md` under `## North Star`. It has five parts and nothing else, each
 under its own `###` heading:
 
 | Part | What it says | Shape |

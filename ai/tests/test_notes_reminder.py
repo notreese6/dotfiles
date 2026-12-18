@@ -94,7 +94,7 @@ class TestNotesReminder(SandboxedTestCase):
             OSError: it cannot be written.
         """
 
-        day = self.notes / date.today().isoformat()
+        day = self.notes / "daily" / date.today().isoformat()
         day.mkdir(parents=True, exist_ok=True)
         (day / "dotfiles.md").write_text("# logged\n", encoding="utf-8")
 

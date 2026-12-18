@@ -76,7 +76,7 @@ away.
 ## Procedure
 
 1. **Frame it.** Write a one-page brief for the reviewers: the scope (repository
-   and commit, or the diff), the north star from `current/<project>.md`, the
+   and commit, or the diff), the north star from `projects/<project>/live.md`, the
    current plan if one exists, where the user's code rules live, and how to
    build and test. Nothing else.
 2. **Review.** Run one subagent per lens, in parallel. Each returns findings with
@@ -86,12 +86,12 @@ away.
    For a still-needed finding the attacker tries to bring the original failure back without the
    addition; if it cannot, the finding stands.
 4. **Report.** Always write the report as a page under
-   `<notes>/reports/<project>/<YYYY-MM-DD>/`, whatever else is available, as the
+   `<notes>/projects/<project>/artifacts/<YYYY-MM-DD>/`, whatever else is available, as the
    checklist the daily-notes rules describe for a report that ends in decisions or
    fixes. Start with one verdict per lens: **on track**, **drifting** or **broken**,
    each with a one-line reason. Then one checkbox item per finding, with the lines,
    the plain wording and the order those rules give. Link the page from an open
-   item in `current/<project>.md`. The user works through
+   item in `projects/<project>/live.md`. The user works through
    the list over the day and the agent ticks items as they are done, so the list must
    stay stable.
 
@@ -103,6 +103,6 @@ away.
    When a lens finds nothing, say what it checked. "Clean" without the list of
    checks claims more than the review showed.
 5. **Hand off.** For a project review, offer to turn the findings into TODOs in
-   `current/<project>.md` (as a `daily-notes-hygiene` change the user approves).
+   `projects/<project>/live.md` (as a `daily-notes-hygiene` change the user approves).
    In an unattended run, fix confirmed findings that are inside the item's scope;
    record the rest in the run report.

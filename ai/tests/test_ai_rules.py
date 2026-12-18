@@ -1107,7 +1107,7 @@ class TestShippedNotesModule(unittest.TestCase):
         # which reads as a clean project rather than a broken one. Wrong project
         # name is a wrong note, so this is always-on rather than in the skill.
         self.assertIn("Resolve the project name against the names already in use", procedure)
-        self.assertIn("current/", procedure)
+        self.assertIn("projects/", procedure)
 
     def test_the_write_procedure_pulls_before_writing_and_pushes_after(self):
         procedure = self.upkeep_procedure()
